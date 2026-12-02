@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: shita-backend
+    env: node
+    rootDir: shita-multivendor-backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@shita.com
+      - key: ADMIN_PASSWORD
+        value: admin123
