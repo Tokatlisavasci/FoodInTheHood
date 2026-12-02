@@ -1,10 +1,9 @@
 services:
   - type: web
     name: shita-backend
-    env: node
+    env: docker
     rootDir: shita-multivendor-backend
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: NODE_ENV
         value: production
