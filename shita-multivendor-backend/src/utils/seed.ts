@@ -3,13 +3,23 @@ import { Restaurant } from '../models/Restaurant';
 import { Food } from '../models/Food';
 import { Category } from '../models/Category';
 
-const restaurants = [
-  { name: 'Golden Wok', prefix: 'GOL', fee: 2.99, items: [{ name: 'Kung Pao Chicken', price: 13.5 }, { name: 'Vegetable Fried Rice', price: 10 }, { name: 'Spring Rolls (4)', price: 6.5 }] },
-  { name: 'Pizzeria Uno Due', prefix: 'PIZ', fee: 3.99, items: [{ name: 'Margherita', price: 12 }, { name: 'Diavola', price: 14.5 }, { name: 'Tiramisu', price: 7 }] },
-  { name: 'Taco Norte', prefix: 'TAC', fee: 4.99, items: [{ name: 'Al Pastor Tacos (3)', price: 11 }, { name: 'Chicken Burrito', price: 12.5 }, { name: 'Chips & Salsa', price: 5 }] },
-  { name: 'Bento Lab', prefix: 'BEN', fee: 5.99, items: [{ name: 'Salmon Bento', price: 16 }, { name: 'Veggie Ramen', price: 14 }, { name: 'Edamame', price: 5.5 }] },
-  { name: 'Green Bowl', prefix: 'GRE', fee: 6.99, items: [{ name: 'Quinoa Power Bowl', price: 13 }, { name: 'Caesar Salad', price: 11 }, { name: 'Lemonade', price: 4 }] },
-];
+const API_BASE = 'https://funapi.dev/api/delivery/v1';
+
+interface FunRestaurant {
+  id: number;
+  name: string;
+  cuisine: string;
+  rating: number;
+  deliveryFee: number;
+  open: boolean;
+  menuItems: number;
+}
+
+interface FunMenuItem {
+  id: number;
+  name: string;
+  price: number;
+}
 
 export async function seedDatabase(): Promise<void> {
   let vendor = await User.findOne({ email: 'demo@vendor.com' });
@@ -24,8 +34,19 @@ export async function seedDatabase(): Promise<void> {
     console.log('Created category');
   }
 
+  let restaurants: FunRestaurant[] = [];
+  try {
+    const res = await fetch(`${API_BASE}/restaurants`);
+    const json: any = await res.json();
+    restaurants = json.data || [];
+  } catch (e) {
+    console.error('Failed to fetch restaurants from funapi.dev:', e);
+    return;
+  }
+
   for (const r of restaurants) {
-    let rest = await Restaurant.findOne({ orderPrefix: r.prefix });
+    const prefix = r.name.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'RES';
+    let rest = await Restaurant.findOne({ orderPrefix: prefix });
     if (!rest) {
       rest = await Restaurant.create({
         name: r.name,
@@ -33,19 +54,32 @@ export async function seedDatabase(): Promise<void> {
         image: 'https://placehold.co/600x400',
         address: '123 Main St',
         location: { type: 'Point', coordinates: [-74.006, 40.7128] },
-        orderPrefix: r.prefix,
+        orderPrefix: prefix,
         deliveryTime: 30,
         minimumOrder: 10,
         salesTax: 0.08,
         owner: vendor._id,
-        deliveryFee: r.fee,
+        deliveryFee: r.deliveryFee,
         isActive: true,
-        isAvailable: true,
+        isAvailable: r.open,
+        rating: r.rating,
+        shopType: r.cuisine,
+        cuisines: [r.cuisine],
       });
       console.log('Created restaurant', r.name);
     }
 
-    for (const item of r.items) {
+    // Fetch menu
+    let menuItems: FunMenuItem[] = [];
+    try {
+      const menuRes = await fetch(`${API_BASE}/restaurants/${r.id}/menu`);
+      const menuJson: any = await menuRes.json();
+      menuItems = menuJson.data || [];
+    } catch (e) {
+      console.error('Failed to fetch menu for', r.name, e);
+    }
+
+    for (const item of menuItems) {
       const exists = await Food.findOne({ title: item.name, restaurant: rest._id });
       if (!exists) {
         await Food.create({
