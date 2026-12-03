@@ -205,169 +205,39 @@ function LocationStack() {
   )
 }
 
-function LiquidGlassTabBar({ state, descriptors, navigation }) {
-  const tabCount = state.routes.length
-  const [barWidth, setBarWidth] = useState(Dimensions.get('window').width - 120)
-  const indicatorX = useRef(new Animated.Value(0)).current
-  const indicatorScale = useRef(new Animated.Value(1)).current
-  const activeIndexRef = useRef(state.index)
-  const barWidthRef = useRef(barWidth)
-  const navigationRef = useRef(navigation)
-  const stateRef = useRef(state)
-  const tabCountRef = useRef(tabCount)
-  const tabWidth = barWidth / tabCount
-
-  useEffect(() => {
-    barWidthRef.current = barWidth
-  }, [barWidth])
-
-  useEffect(() => {
-    navigationRef.current = navigation
-    stateRef.current = state
-    tabCountRef.current = tabCount
-  }, [navigation, state, tabCount])
-
-  useEffect(() => {
-    activeIndexRef.current = state.index
-    const targetX = state.index * (barWidthRef.current / tabCount)
-    Animated.spring(indicatorX, {
-      toValue: targetX,
-      useNativeDriver: true,
-      tension: 120,
-      friction: 14
-    }).start()
-  }, [state.index, barWidth, tabCount])
-
-  const navigateToIndex = (index) => {
-    const st = stateRef.current
-    const nav = navigationRef.current
-    const clamped = Math.max(0, Math.min(tabCount - 1, index))
-    const route = st.routes[clamped]
-    const event = nav.emit({ type: 'tabPress', target: route.key, canPreventDefault: true })
-    if (!event.defaultPrevented && st.index !== clamped) {
-      nav.navigate(route.name)
-    }
-  }
-
-  const panResponder = useMemo(
-    () => PanResponder.create({
-      onStartShouldSetPanResponder: () => false,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderGrant: (evt) => {
-        const tw = barWidthRef.current / tabCount
-        const touchX = evt.nativeEvent.locationX
-        const touchIndex = Math.max(0, Math.min(tabCount - 1, Math.floor(touchX / tw)))
-        indicatorX.stopAnimation()
-        Animated.spring(indicatorX, {
-          toValue: touchIndex * tw,
-          useNativeDriver: true,
-          tension: 180,
-          friction: 16
-        }).start()
-        Animated.spring(indicatorScale, { toValue: 1.08, useNativeDriver: true, tension: 200, friction: 12 }).start()
-        activeIndexRef.current = touchIndex
-      },
-      onPanResponderMove: (evt) => {
-        const tw = barWidthRef.current / tabCount
-        const touchX = Math.max(0, Math.min(barWidthRef.current - 1, evt.nativeEvent.locationX))
-        const targetX = Math.max(0, Math.min(barWidthRef.current - tw, touchX - tw / 2))
-        indicatorX.setValue(targetX)
-        const hoverIndex = Math.max(0, Math.min(tabCount - 1, Math.floor(touchX / tw)))
-        activeIndexRef.current = hoverIndex
-      },
-      onPanResponderRelease: (evt) => {
-        const tw = barWidthRef.current / tabCount
-        const touchX = Math.max(0, Math.min(barWidthRef.current - 1, evt.nativeEvent.locationX))
-        const targetIndex = Math.max(0, Math.min(tabCount - 1, Math.floor(touchX / tw)))
-        Animated.spring(indicatorX, {
-          toValue: targetIndex * tw,
-          useNativeDriver: true,
-          tension: 140,
-          friction: 14
-        }).start()
-        Animated.spring(indicatorScale, { toValue: 1, useNativeDriver: true, tension: 200, friction: 12 }).start()
-        navigateToIndex(targetIndex)
-      },
-      onPanResponderTerminate: () => {
-        indicatorX.flattenOffset()
-        const tw = barWidthRef.current / tabCount
-        Animated.spring(indicatorX, { toValue: activeIndexRef.current * tw, useNativeDriver: true }).start()
-        Animated.spring(indicatorScale, { toValue: 1, useNativeDriver: true }).start()
-      }
-    }),
-    [tabCount]
-  )
-
+function LiquidGlassTabBar({ state, navigation }) {
+  const { t } = useTranslation()
+  const { profile } = useContext(UserContext)
+  const nav = navigation
   return (
-    <View
-      style={{
-        position: 'absolute',
-        left: 60,
-        right: 60,
-        bottom: Platform.OS === 'ios' ? 30 : 14,
-        height: 56,
-        borderRadius: 28,
-        overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.15,
-        shadowRadius: 20,
-        elevation: 16
-      }}
-    >
-      <BlurView
-        tint='systemChromeMaterialLight'
-        intensity={55}
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        style={{
-          ...StyleSheet.absoluteFillObject,
-          backgroundColor: 'rgba(255,255,255,0.25)',
-          borderWidth: 0.5,
-          borderColor: 'rgba(255,255,255,0.5)',
-          borderRadius: 28
-        }}
-      />
-      <View
-        style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
-        onLayout={(e) => setBarWidth(e.nativeEvent.layout.width)}
-        {...panResponder.panHandlers}
-      >
-        <Animated.View
-          pointerEvents='none'
-          style={{
-            position: 'absolute',
-            left: 4,
-            top: 4,
-            bottom: 4,
-            width: Math.max(tabWidth - 8, 40),
-            borderRadius: 22,
-            backgroundColor: 'rgba(255,255,255,0.55)',
-            borderWidth: 0.5,
-            borderColor: 'rgba(255,255,255,0.7)',
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.08,
-            shadowRadius: 8,
-            transform: [{ translateX: indicatorX }, { scale: indicatorScale }]
-          }}
-        />
-        {state.routes.map((route, index) => {
-          const isFocused = state.index === index
-          const color = isFocused ? '#EB1700' : '#3C3C43'
-          return (
-            <TouchableOpacity
-              key={route.key}
-              accessibilityRole='button'
-              onPress={() => navigateToIndex(index)}
-              activeOpacity={0.8}
-              style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: '100%' }}
-            >
-              <BottomTabIcon name={route.name.toLowerCase()} size={22} color={color} />
-            </TouchableOpacity>
-          )
-        })}
+    <View style={{ position: 'absolute', left: 16, right: 16, bottom: Platform.OS === 'ios' ? 28 : 14 }}>
+      <View style={{ backgroundColor: '#FFFFFF', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 3 }}>
+        <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>
+          {(profile?.name || 'Hey') + ', enjoy $0 delivery fee on your first order'}
+        </TextDefault>
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <TouchableOpacity
+          activeOpacity={0.9}
+          onPress={() => nav.navigate('Search')}
+          style={{ flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 28, paddingHorizontal: 16, height: 52, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 8, elevation: 5 }}
+        >
+          <TextDefault style={{ color: '#6B7280', flex: 1 }} bold>{t('Search')}</TextDefault>
+        </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={0.9}
+          onPress={() => nav.navigate('Discovery')}
+          style={{ marginLeft: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: state.index === 0 ? '#EB1700' : '#FFFFFF', justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 6, elevation: 4 }}
+        >
+          <BottomTabIcon name='discovery' size={20} color={state.index === 0 ? '#FFFFFF' : '#3C3C43'} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={0.9}
+          onPress={() => nav.navigate('Profile')}
+          style={{ marginLeft: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: state.index === 2 ? '#EB1700' : '#FFFFFF', justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 6, elevation: 4 }}
+        >
+          <BottomTabIcon name='profile' size={20} color={state.index === 2 ? '#FFFFFF' : '#3C3C43'} />
+        </TouchableOpacity>
       </View>
     </View>
   )
