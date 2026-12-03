@@ -11,10 +11,10 @@ const useEnvVars = (env = Updates.channel) => {
   const configuration = useContext(ConfigurationContext)
   if (env === 'production' || env === 'staging') {
     return {
-      GRAPHQL_URL: 'https://aws-server.shita.com/graphql',
-      WS_GRAPHQL_URL: 'wss://aws-server.shita.com/graphql',
-      SERVER_URL: 'https://aws-server.shita.com/graphql',
-      SERVER_REST_URL: 'https://aws-server.shita.com/',
+      GRAPHQL_URL: 'https://foodinthehood.onrender.com/graphql',
+      WS_GRAPHQL_URL: 'wss://foodinthehood.onrender.com/graphql',
+      SERVER_URL: 'https://foodinthehood.onrender.com/graphql',
+      SERVER_REST_URL: 'https://foodinthehood.onrender.com/',
       IOS_CLIENT_ID_GOOGLE: configuration?.iOSClientID,
       ANDROID_CLIENT_ID_GOOGLE: configuration?.androidClientID,
       AMPLITUDE_API_KEY: configuration?.appAmplitudeApiKey,
@@ -29,10 +29,10 @@ const useEnvVars = (env = Updates.channel) => {
   }
 
   return {
-    GRAPHQL_URL: 'http://192.168.1.102:8001/graphql',
-    WS_GRAPHQL_URL: 'ws://192.168.1.102:8001/graphql',
-    SERVER_URL: 'http://192.168.1.102:8001/graphql',
-    SERVER_REST_URL: 'http://192.168.1.102:8001/',
+    GRAPHQL_URL: 'https://foodinthehood.onrender.com/graphql',
+    WS_GRAPHQL_URL: 'wss://foodinthehood.onrender.com/graphql',
+    SERVER_URL: 'https://foodinthehood.onrender.com/graphql',
+    SERVER_REST_URL: 'https://foodinthehood.onrender.com/',
     // GRAPHQL_URL: 'https://aws-server.shita.com/graphql',
     // WS_GRAPHQL_URL: 'wss://aws-server.shita.com/graphql',
     // SERVER_URL: 'https://aws-server.shita.com/graphql',

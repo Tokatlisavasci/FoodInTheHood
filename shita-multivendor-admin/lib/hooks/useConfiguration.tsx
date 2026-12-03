@@ -74,8 +74,8 @@ export const useConfiguration = () => {
   const ISPAID_VERSION = configuration?.isPaidVersion;
 
   return {
-    SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL,
-    WS_SERVER_URL: process.env.NEXT_PUBLIC_WS_SERVER_URL,
+    SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL || 'https://foodinthehood.onrender.com/',
+    WS_SERVER_URL: process.env.NEXT_PUBLIC_WS_SERVER_URL || 'wss://foodinthehood.onrender.com/',
     COLORS,
 
     // EMAIL CONFIG
