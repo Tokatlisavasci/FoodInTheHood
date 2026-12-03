@@ -190,6 +190,8 @@ function LocationStack() {
       <Location.Screen name='CurrentLocation' component={CurrentLocation} options={{ header: () => null }} />
       <Location.Screen name='SelectLocation' component={SelectLocation} />
       <Location.Screen name='AddNewAddress' component={AddNewAddress} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
+      <Location.Screen name='Menu' component={Menu} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
+      <Location.Screen name='Restaurant' component={Restaurant} options={{ header: () => null, ...AIMATE_FROM_CENTER }} />
       <NavigationStack.Screen
         name='Main'
         component={BottomTabNavigator}

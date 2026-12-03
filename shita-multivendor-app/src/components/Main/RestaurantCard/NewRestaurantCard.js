@@ -48,6 +48,7 @@ function NewRestaurantCard(props) {
   })
   const isRestaurantOpen = props?.isOpen
   const isAvailable = props?.isAvailable
+  const imageUri = (props?.image && !props.image.includes('placehold.co')) ? props.image : `https://loremflickr.com/600/400/${encodeURIComponent(props?.name || props?.shopType || 'food')},food,restaurant`
   const shopType = props?.shopType
 
   const isRestaurantClosed = !isRestaurantOpen || !isAvailable
@@ -141,7 +142,7 @@ function NewRestaurantCard(props) {
           ]}
         >
           <View style={styles().imageContainer}>
-            <Image resizeMode='cover' source={{ uri: props?.image }} style={[styles().restaurantImage, props?.fullWidth && { width: '100%' }]} />
+            <Image resizeMode='cover' source={{ uri: imageUri }} style={[styles().restaurantImage, props?.fullWidth && { width: '100%' }]} />
             {isRestaurantClosed && (
               <View style={styles(currentTheme).closedOverlay}>
                 <TextDefault H4 textColor={currentTheme.white} bold>
