@@ -16,6 +16,7 @@ const startServer = async () => {
     const server = new ApolloServer<AuthContext>({
       typeDefs,
       resolvers,
+      csrfPrevention: false,
       formatError: (error) => {
         console.error('GraphQL Error:', error);
         return {
