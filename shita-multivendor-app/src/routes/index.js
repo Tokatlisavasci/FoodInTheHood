@@ -218,26 +218,29 @@ function BottomTabNavigator() {
         tabBarBackground: () => (
           <BlurView
             tint={Platform.OS === 'ios' ? 'systemChromeMaterial' : 'light'}
-            intensity={90}
+            intensity={100}
             style={StyleSheet.absoluteFill}
           />
         ),
         tabBarStyle: {
           position: 'absolute',
-          left: 16,
-          right: 16,
-          bottom: Platform.OS === 'ios' ? 24 : 12,
-          borderRadius: 28,
-          paddingHorizontal: 8,
-          paddingVertical: 8,
-          height: Platform.OS === 'ios' ? 72 : 64,
-          backgroundColor: Platform.OS === 'ios' ? 'transparent' : 'rgba(255,255,255,0.85)',
+          left: 20,
+          right: 20,
+          bottom: Platform.OS === 'ios' ? 34 : 16,
+          borderRadius: 36,
+          paddingHorizontal: 12,
+          paddingVertical: 10,
+          height: Platform.OS === 'ios' ? 80 : 70,
+          backgroundColor: Platform.OS === 'ios' ? 'transparent' : 'rgba(255,255,255,0.75)',
           borderTopWidth: 0,
-          elevation: 12,
+          borderWidth: Platform.OS === 'ios' ? 0.5 : 0,
+          borderColor: 'rgba(255,255,255,0.35)',
+          elevation: 20,
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: 8 },
-          shadowOpacity: 0.12,
-          shadowRadius: 24
+          shadowOffset: { width: 0, height: 12 },
+          shadowOpacity: 0.18,
+          shadowRadius: 32,
+          overflow: 'hidden'
         },
         tabBarActiveTintColor: '#EB1700',
         tabBarInactiveTintColor: '#6B6B6B',
