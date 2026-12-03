@@ -1,7 +1,7 @@
 /* eslint-disable react/display-name */
 import React, { useRef, useContext, useLayoutEffect, useState, useEffect, useCallback, useMemo } from 'react'
 import { View, SafeAreaView, TouchableOpacity, StatusBar, Platform, ScrollView, FlatList, Image, RefreshControl, ActivityIndicator } from 'react-native'
-import { AntDesign, SimpleLineIcons } from '@expo/vector-icons'
+import { AntDesign, SimpleLineIcons, MaterialCommunityIcons, Ionicons } from '@expo/vector-icons'
 import { useMutation, useQuery, gql } from '@apollo/client'
 import { useLocation } from '../../ui/hooks'
 import UserContext from '../../context/User'
@@ -55,12 +55,22 @@ const GET_CUISINES = gql`
 `
 
 const topCategories = [
-  { id: 'grocery', name: 'Grocery', icon: '🛒' },
-  { id: 'holidays', name: 'Holidays', icon: '🎄' },
-  { id: 'convenience', name: 'Convenience', icon: '🏪' },
-  { id: 'gifts', name: 'Gifts', icon: '🎁' },
-  { id: 'alcohol', name: 'Alcohol', icon: '🍷' },
-  { id: 'flowers', name: 'Flowers', icon: '💐' }
+  { id: 'grocery', name: 'Grocery', icon: 'cart-outline' },
+  { id: 'holidays', name: 'Holidays', icon: 'gift-outline' },
+  { id: 'hockey', name: 'Hockey Hub', icon: 'hockey-sticks' },
+  { id: 'convenience', name: 'Convenience', icon: 'storefront-outline' },
+  { id: 'gifts', name: 'Gifts', icon: 'gift-outline' }
+]
+
+const foodCategories = [
+  { name: 'Fast Food', icon: 'food' },
+  { name: 'Breakfast', icon: 'coffee' },
+  { name: 'Pizza', icon: 'pizza' },
+  { name: 'Coffee', icon: 'coffee-outline' },
+  { name: 'Deals', icon: 'tag-outline' },
+  { name: 'Burgers', icon: 'hamburger' },
+  { name: 'Chicken', icon: 'food-drumstick' },
+  { name: 'Sandwiches', icon: 'food-outline' }
 ]
 
 const cuisineEmojiMap = {
@@ -449,41 +459,45 @@ function Main(props) {
                     </View>
                   ) : (
                     <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: scale(120) }} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />}>
-                      {/* Top category row: Grocery, Holidays, Convenience, Gifts, ... */}
-                      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: scale(16), paddingVertical: scale(8), gap: scale(12) }}>
+                      {/* Top category nav row: Grocery, Holidays, Hockey Hub, Convenience, Gifts */}
+                      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: scale(12), paddingVertical: scale(8), gap: scale(10) }}>
                         {topCategories.map((c) => (
-                          <TouchableOpacity key={c.id} activeOpacity={0.7} style={{ alignItems: 'center', width: scale(68) }}>
-                            <View style={{ width: scale(52), height: scale(52), borderRadius: scale(26), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
-                              <TextDefault style={{ fontSize: scale(24) }}>{c.icon}</TextDefault>
+                          <TouchableOpacity key={c.id} activeOpacity={0.7} style={{ alignItems: 'center', width: scale(72) }}>
+                            <View style={{ width: scale(56), height: scale(56), borderRadius: scale(16), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
+                              <MaterialCommunityIcons name={c.icon} size={scale(26)} color='#191919' />
                             </View>
-                            <TextDefault textColor={currentTheme.fontFourthColor} style={{ marginTop: scale(4), fontSize: scale(11) }} numberOfLines={1}>
+                            <TextDefault textColor={currentTheme.fontFourthColor} style={{ marginTop: scale(4), fontSize: scale(11) }} numberOfLines={1} center>
                               {c.name}
                             </TextDefault>
                           </TouchableOpacity>
                         ))}
                       </ScrollView>
-                      {/* Promo card (sponsored video/promo) */}
-                      <View style={{ marginHorizontal: scale(16), marginVertical: scale(10), borderRadius: scale(16), overflow: 'hidden', backgroundColor: '#FF3008', padding: scale(16) }}>
-                        <TextDefault textColor='#FFFFFF' bolder H4>UNWRAP A DAILY SURPRISE</TextDefault>
-                        <TextDefault textColor='#FFFFFF' style={{ marginTop: scale(4), fontSize: scale(12) }}>Dec 1-6 · Six days of holiday magic</TextDefault>
-                        <TextDefault textColor='#FFFFFF' style={{ marginTop: scale(2), fontSize: scale(12) }}>Celebrate the season with DashPass</TextDefault>
-                        <TouchableOpacity style={{ marginTop: scale(12), backgroundColor: '#FFFFFF', borderRadius: 20, paddingHorizontal: scale(16), paddingVertical: scale(8), alignSelf: 'flex-start' }}>
-                          <TextDefault textColor='#FF3008' bold>Get DashPass</TextDefault>
-                        </TouchableOpacity>
+                      {/* DashPass promo banner (sponsored video area) */}
+                      <View style={{ marginHorizontal: scale(16), marginVertical: scale(10), borderRadius: scale(16), overflow: 'hidden', backgroundColor: '#FF3008' }}>
+                        <View style={{ padding: scale(16) }}>
+                          <TextDefault textColor='#FFFFFF' bolder style={{ fontSize: scale(18) }}>UNWRAP A DAILY SURPRISE</TextDefault>
+                          <TextDefault textColor='#FFFFFF' style={{ marginTop: scale(2), fontSize: scale(12) }}>DEC 1-6</TextDefault>
+                          <TextDefault textColor='#FFFFFF' style={{ marginTop: scale(8), fontSize: scale(13) }}>Terms apply</TextDefault>
+                          <TextDefault textColor='#FFFFFF' bolder style={{ marginTop: scale(2), fontSize: scale(15) }}>Six days of holiday magic</TextDefault>
+                          <TextDefault textColor='#FFFFFF' style={{ marginTop: scale(2), fontSize: scale(13) }}>Celebrate the season with DashPass</TextDefault>
+                          <TouchableOpacity style={{ marginTop: scale(12), backgroundColor: '#FFFFFF', borderRadius: 20, paddingHorizontal: scale(18), paddingVertical: scale(9), alignSelf: 'flex-start' }}>
+                            <TextDefault textColor='#FF3008' bold>Get DashPass</TextDefault>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                       {/* Greeting */}
                       <View style={{ paddingHorizontal: scale(16), marginTop: scale(4) }}>
-                        <TextDefault bolder H3 textColor={currentTheme.fontFourthColor}>
+                        <TextDefault bolder style={{ fontSize: scale(22), color: currentTheme.fontFourthColor }}>
                           {'Hey there, ' + (profile?.name || 'there')}
                         </TextDefault>
                       </View>
-                      {/* Food categories grid (2 rows, many columns) */}
+                      {/* Food categories: 2 rows, many columns */}
                       <View style={{ paddingHorizontal: scale(12), marginTop: scale(8), flexDirection: 'row', flexWrap: 'wrap' }}>
-                        {(restaurantCuisines ?? []).map((item) => (
+                        {foodCategories.map((item) => (
                           <TouchableOpacity
-                            key={item?._id || item?.name}
+                            key={item.name}
                             activeOpacity={0.7}
-                            style={{ width: '25%', alignItems: 'center', paddingVertical: scale(8) }}
+                            style={{ width: '25%', alignItems: 'center', paddingVertical: scale(10) }}
                             onPress={() => {
                               navigation.navigate('Menu', {
                                 collection: item.name,
@@ -493,15 +507,38 @@ function Main(props) {
                               })
                             }}
                           >
-                            <View style={{ width: scale(56), height: scale(56), borderRadius: scale(28), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
-                              <TextDefault style={{ fontSize: scale(26) }}>{cuisineEmoji(item?.name)}</TextDefault>
+                            <View style={{ width: scale(60), height: scale(60), borderRadius: scale(30), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
+                              <MaterialCommunityIcons name={item.icon} size={scale(28)} color='#EB1700' />
                             </View>
-                            <TextDefault textColor={currentTheme.fontFourthColor} style={{ marginTop: scale(4), fontSize: scale(11) }} numberOfLines={1}>
-                              {item?.name}
+                            <TextDefault textColor={currentTheme.fontFourthColor} style={{ marginTop: scale(4), fontSize: scale(11) }} numberOfLines={1} center>
+                              {item.name}
                             </TextDefault>
                           </TouchableOpacity>
                         ))}
                       </View>
+                      {/* Fastest near you section */}
+                      <View style={{ paddingHorizontal: scale(16), marginTop: scale(12), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <TextDefault bolder H4 textColor={currentTheme.fontFourthColor}>Fastest near you</TextDefault>
+                        <AntDesign name='right' size={scale(16)} color={currentTheme.fontFourthColor} />
+                      </View>
+                      <View style={{ marginHorizontal: scale(16), marginTop: scale(8), backgroundColor: '#FFF3F0', borderRadius: scale(12), padding: scale(12) }}>
+                        <TextDefault bold style={{ fontSize: scale(13), color: '#191919' }}>
+                          {profile?.name || 'Muzaffer'}, enjoy CA$0 delivery fee on your first order
+                        </TextDefault>
+                      </View>
+                      <TouchableOpacity
+                        activeOpacity={0.9}
+                        onPress={() => navigation.navigate('SearchScreen')}
+                        style={{ marginHorizontal: scale(16), marginTop: scale(8), flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 28, paddingHorizontal: scale(16), paddingVertical: scale(12), shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 8, elevation: 4 }}
+                      >
+                        <AntDesign name='search1' size={scale(18)} color={currentTheme.fontSecondColor} />
+                        <TextDefault textColor={currentTheme.fontSecondColor} bold style={{ marginLeft: scale(8), flex: 1 }}>
+                          Search Granola Bar
+                        </TextDefault>
+                        <View style={{ backgroundColor: '#EB1700', borderRadius: 16, paddingHorizontal: scale(12), paddingVertical: scale(6) }}>
+                          <TextDefault textColor='#FFFFFF' bold style={{ fontSize: scale(12) }}>Ask</TextDefault>
+                        </View>
+                      </TouchableOpacity>
                       <Banner banners={banners?.banners} />
                       <View style={{ gap: 16 }}>
                         <View>{isLoggedIn && recentOrderRestaurantsVar && recentOrderRestaurantsVar.length > 0 && <>{orderLoading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard orders={sortRestaurantsByOpenStatus(recentOrderRestaurantsVar || [])} loading={orderLoading} error={orderError} title={'Order it again'} queryType='orderAgain' />}</>}</View>
