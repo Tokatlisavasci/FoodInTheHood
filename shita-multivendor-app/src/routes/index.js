@@ -119,7 +119,7 @@ function MainNavigator() {
       />
       <NavigationStack.Screen
         name='Restaurant'
-        component={Restaurant}
+        component={NewRestaurantDetailDesign}
         options={{
           header: () => null,
           ...AIMATE_FROM_CENTER
@@ -194,7 +194,7 @@ function LocationStack() {
       <Location.Screen name='SelectLocation' component={SelectLocation} />
       <Location.Screen name='AddNewAddress' component={AddNewAddress} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
       <Location.Screen name='Menu' component={Menu} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
-      <Location.Screen name='Restaurant' component={Restaurant} options={{ header: () => null, ...AIMATE_FROM_CENTER }} />
+      <Location.Screen name='Restaurant' component={NewRestaurantDetailDesign} options={{ header: () => null, ...AIMATE_FROM_CENTER }} />
       <NavigationStack.Screen
         name='Main'
         component={BottomTabNavigator}

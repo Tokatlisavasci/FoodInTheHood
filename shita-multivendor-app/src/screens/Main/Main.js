@@ -1,6 +1,6 @@
 /* eslint-disable react/display-name */
 import React, { useRef, useContext, useLayoutEffect, useState, useEffect, useCallback, useMemo } from 'react'
-import { View, SafeAreaView, TouchableOpacity, StatusBar, Platform, ScrollView, FlatList, Image, RefreshControl, ActivityIndicator } from 'react-native'
+import { View, SafeAreaView, TouchableOpacity, StatusBar, Platform, ScrollView, FlatList, Image, RefreshControl, ActivityIndicator, Animated } from 'react-native'
 import { AntDesign, SimpleLineIcons, MaterialCommunityIcons, Ionicons } from '@expo/vector-icons'
 import { useMutation, useQuery, gql } from '@apollo/client'
 import { useLocation } from '../../ui/hooks'
@@ -112,6 +112,8 @@ function Main(props) {
   const cartTotal = (cart || []).reduce((a, b) => a + (b?.quantity || 0) * (b?.variation?.price || 0), 0)
   const { location, setLocation } = useContext(LocationContext)
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const scrollY = useRef(new Animated.Value(0)).current
   const modalRef = useRef(null)
   const navigation = useNavigation()
   const themeContext = useContext(ThemeContext)
@@ -210,6 +212,15 @@ function Main(props) {
     const timer = setTimeout(() => setLoadingTimedOut(true), 8000)
     return () => clearTimeout(timer)
   }, [loading])
+  useEffect(() => {
+    const id = scrollY.addListener(({ value }) => {
+      setScrolled((prev) => {
+        const next = value > 60
+        return prev === next ? prev : next
+      })
+    })
+    return () => scrollY.removeListener(id)
+  }, [scrollY])
   useLayoutEffect(() => {
     navigation.setOptions({ headerShown: false })
   }, [navigation])
@@ -415,9 +426,26 @@ function Main(props) {
         <ErrorView refetchFunctions={[refetchRestaurants, refetchBanners]} />
       ) : (
                 <SafeAreaView edges={['bottom', 'left', 'right']} style={styles().flex}>
-          <View style={[styles().flex, { backgroundColor: '#1A1A2E' }]}>
+                      <View style={[styles().flex, { backgroundColor: '#1A1A2E' }]}>
+            {scrolled && (
+              <View style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20, backgroundColor: '#FFFFFF', paddingHorizontal: scale(12), paddingVertical: scale(8), borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: scale(10) }}>
+                  {topCategories.map((c) => (
+                    <TouchableOpacity key={c.id} activeOpacity={0.7} style={{ alignItems: 'center', width: scale(64) }}>
+                      <View style={{ width: scale(44), height: scale(44), borderRadius: scale(22), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
+                        <MaterialCommunityIcons name={c.icon} size={scale(20)} color='#191919' />
+                      </View>
+                      <TextDefault style={{ marginTop: scale(2), fontSize: scale(10), color: '#191919' }} numberOfLines={1} center>
+                        {c.name}
+                      </TextDefault>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+              </View>
+            )}
             <View style={styles().flex}>
               {/* DoorDash-style header: location left, profile/notifications/cart right */}
+              {!scrolled && (
               <View style={[styles(currentTheme).ddHeader, { backgroundColor: '#1A1A2E' }]}>
                 <TouchableOpacity activeOpacity={0.7} onPress={() => modalRef?.current?.open()} style={styles(currentTheme).ddAddressRow}>
                   <TextDefault textColor={currentTheme.fontFourthColor} bolder H4 numberOfLines={1}>
@@ -443,6 +471,7 @@ function Main(props) {
                   </TouchableOpacity>
                 </View>
               </View>
+              )}
               <View style={styles().mainContentContainer}>
                 <View style={[styles().flex, styles().subContainer]}>
                                     {loading && !loadingTimedOut ? (
@@ -457,7 +486,7 @@ function Main(props) {
                       </TouchableOpacity>
                     </View>
                   ) : (
-                    <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: scale(120) }} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />}>
+                    <Animated.ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: scale(120) }} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />} onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16}>
                       {/* Top category nav row: Grocery, Holidays, Hockey Hub, Convenience, Gifts */}
                       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: scale(12), paddingVertical: scale(8), gap: scale(10) }}>
                         {topCategories.map((c) => (
@@ -621,7 +650,7 @@ function Main(props) {
                       </View>
                       <View style={styles(currentTheme, hasActiveOrders).topBrandsMargin}>{orderLoading ? <TopBrandsLoadingUI /> : <TopBrands />}</View>
                       </View>
-                    </ScrollView>
+                    </Animated.ScrollView>
                   )}
                 </View>
                 <ForceUpdate />
