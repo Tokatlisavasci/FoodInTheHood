@@ -3,8 +3,7 @@ import { Cuisine } from '../../models/Cuisine';
 
 export const cuisineResolvers = {
   Query: {
-    cuisines: async (_: any, __: any, context: AuthContext) => {
-      requireAdmin(context);
+    cuisines: async () => {
       return await Cuisine.find().sort({ createdAt: -1 });
     },
   },

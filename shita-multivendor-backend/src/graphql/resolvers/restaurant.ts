@@ -184,6 +184,41 @@ export const restaurantResolvers = {
 
       return restaurants;
     },
+
+    topRatedVendorsPreview: async () => {
+      const restaurants = await Restaurant.find({ isActive: true, isAvailable: true })
+        .populate('categories')
+        .populate('zone')
+        .sort({ rating: -1, reviewCount: -1 })
+        .limit(20);
+      return restaurants;
+    },
+
+    recentOrderRestaurantsPreview: async () => {
+      const restaurants = await Restaurant.find({ isActive: true, isAvailable: true })
+        .populate('categories')
+        .populate('zone')
+        .limit(20);
+      return restaurants;
+    },
+
+    mostOrderedRestaurantsPreview: async (
+      _: any,
+      { shopType }: { shopType?: string }
+    ) => {
+      let restList = await Restaurant.find({ isActive: true, isAvailable: true })
+        .populate('categories')
+        .populate('zone')
+        .limit(20);
+      if (shopType) {
+        restList = restList.filter((r: any) => !r.shopType || r.shopType === shopType);
+      }
+      return restList;
+    },
+
+    banners: async () => {
+      return [];
+    },
   },
 
   Mutation: {

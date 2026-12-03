@@ -15,6 +15,10 @@ export const typeDefs = `#graphql
     nearByRestaurants(latitude: Float, longitude: Float, limit: Int): [Restaurant!]!
     nearByRestaurantsPreview(latitude: Float, longitude: Float, shopType: String): NearByRestaurantsResponse!
     topRatedVendors(limit: Int): [Restaurant!]!
+    topRatedVendorsPreview(latitude: Float, longitude: Float): [Restaurant!]!
+    recentOrderRestaurantsPreview(latitude: Float, longitude: Float): [Restaurant!]!
+    mostOrderedRestaurantsPreview(latitude: Float, longitude: Float, shopType: String): [Restaurant!]!
+    banners: [Banner!]!
     
     # Orders
     myOrders(page: Int, limit: Int): OrderPagination!
@@ -197,6 +201,16 @@ export const typeDefs = `#graphql
     _id: ID
     name: String
     restaurants: [String]
+  }
+
+  type Banner {
+    _id: ID
+    title: String
+    description: String
+    action: String
+    screen: String
+    file: String
+    parameters: String
   }
 
   type Restaurant {
