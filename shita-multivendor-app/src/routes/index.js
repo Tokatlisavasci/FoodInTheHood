@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useEffect } from 'react'
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationContainer } from '@react-navigation/native'
 import { CardStyleInterpolators, createStackNavigator } from '@react-navigation/stack'
@@ -60,7 +60,7 @@ import Account from '../screens/Account/Account'
 import EditName from '../components/Account/EditName/EditName'
 import SearchScreen from '../screens/Search/SearchScreen'
 import UserContext from '../context/User'
-import { Easing, Platform, StyleSheet } from 'react-native'
+import { Easing, Platform, StyleSheet, View, TouchableOpacity, Animated, PanResponder, Dimensions } from 'react-native'
 import { BlurView } from 'expo-blur'
 import CategoryPage from '../components/SubCategoryPage/SubCategoryPage'
 // import HypCheckout from '../screens/Hyp/HypCheckout'
@@ -203,6 +203,160 @@ function LocationStack() {
   )
 }
 
+function LiquidGlassTabBar({ state, descriptors, navigation }) {
+  const tabCount = state.routes.length
+  const [barWidth, setBarWidth] = useState(Dimensions.get('window').width - 120)
+  const indicatorX = useRef(new Animated.Value(0)).current
+  const indicatorScale = useRef(new Animated.Value(1)).current
+  const activeIndexRef = useRef(state.index)
+  const barWidthRef = useRef(barWidth)
+  const tabWidth = barWidth / tabCount
+
+  useEffect(() => {
+    barWidthRef.current = barWidth
+  }, [barWidth])
+
+  useEffect(() => {
+    activeIndexRef.current = state.index
+    const targetX = state.index * (barWidthRef.current / tabCount)
+    Animated.spring(indicatorX, {
+      toValue: targetX,
+      useNativeDriver: true,
+      tension: 120,
+      friction: 14
+    }).start()
+  }, [state.index, barWidth, tabCount])
+
+  const navigateToIndex = (index) => {
+    const clamped = Math.max(0, Math.min(tabCount - 1, index))
+    const route = state.routes[clamped]
+    const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true })
+    if (!event.defaultPrevented && state.index !== clamped) {
+      navigation.navigate(route.name)
+    }
+  }
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderGrant: (evt) => {
+        const tw = barWidthRef.current / tabCount
+        const touchX = evt.nativeEvent.locationX
+        const touchIndex = Math.max(0, Math.min(tabCount - 1, Math.floor(touchX / tw)))
+        indicatorX.stopAnimation()
+        Animated.spring(indicatorX, {
+          toValue: touchIndex * tw,
+          useNativeDriver: true,
+          tension: 180,
+          friction: 16
+        }).start()
+        Animated.spring(indicatorScale, { toValue: 1.08, useNativeDriver: true, tension: 200, friction: 12 }).start()
+        activeIndexRef.current = touchIndex
+      },
+      onPanResponderMove: (evt) => {
+        const tw = barWidthRef.current / tabCount
+        const touchX = Math.max(0, Math.min(barWidthRef.current - 1, evt.nativeEvent.locationX))
+        const targetX = Math.max(0, Math.min(barWidthRef.current - tw, touchX - tw / 2))
+        indicatorX.setValue(targetX)
+        const hoverIndex = Math.max(0, Math.min(tabCount - 1, Math.floor(touchX / tw)))
+        activeIndexRef.current = hoverIndex
+      },
+      onPanResponderRelease: (evt) => {
+        const tw = barWidthRef.current / tabCount
+        const touchX = Math.max(0, Math.min(barWidthRef.current - 1, evt.nativeEvent.locationX))
+        const targetIndex = Math.max(0, Math.min(tabCount - 1, Math.floor(touchX / tw)))
+        Animated.spring(indicatorX, {
+          toValue: targetIndex * tw,
+          useNativeDriver: true,
+          tension: 140,
+          friction: 14
+        }).start()
+        Animated.spring(indicatorScale, { toValue: 1, useNativeDriver: true, tension: 200, friction: 12 }).start()
+        navigateToIndex(targetIndex)
+      },
+      onPanResponderTerminate: () => {
+        indicatorX.flattenOffset()
+        const tw = barWidthRef.current / tabCount
+        Animated.spring(indicatorX, { toValue: activeIndexRef.current * tw, useNativeDriver: true }).start()
+        Animated.spring(indicatorScale, { toValue: 1, useNativeDriver: true }).start()
+      }
+    })
+  ).current
+
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        left: 60,
+        right: 60,
+        bottom: Platform.OS === 'ios' ? 30 : 14,
+        height: 56,
+        borderRadius: 28,
+        overflow: 'hidden',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.15,
+        shadowRadius: 20,
+        elevation: 16
+      }}
+    >
+      <BlurView
+        tint='systemChromeMaterialLight'
+        intensity={55}
+        style={StyleSheet.absoluteFill}
+      />
+      <View
+        style={{
+          ...StyleSheet.absoluteFillObject,
+          backgroundColor: 'rgba(255,255,255,0.25)',
+          borderWidth: 0.5,
+          borderColor: 'rgba(255,255,255,0.5)',
+          borderRadius: 28
+        }}
+      />
+      <View
+        style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
+        onLayout={(e) => setBarWidth(e.nativeEvent.layout.width)}
+        {...panResponder.panHandlers}
+      >
+        <Animated.View
+          pointerEvents='none'
+          style={{
+            position: 'absolute',
+            left: 4,
+            top: 4,
+            bottom: 4,
+            width: Math.max(tabWidth - 8, 40),
+            borderRadius: 22,
+            backgroundColor: 'rgba(255,255,255,0.55)',
+            borderWidth: 0.5,
+            borderColor: 'rgba(255,255,255,0.7)',
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.08,
+            shadowRadius: 8,
+            transform: [{ translateX: indicatorX }, { scale: indicatorScale }]
+          }}
+        />
+        {state.routes.map((route, index) => {
+          const isFocused = state.index === index
+          const color = isFocused ? '#EB1700' : '#3C3C43'
+          return (
+            <View
+              key={route.key}
+              accessibilityRole='button'
+              style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: '100%' }}
+            >
+              <BottomTabIcon name={route.name.toLowerCase()} size={22} color={color} />
+            </View>
+          )
+        })}
+      </View>
+    </View>
+  )
+}
+
 function BottomTabNavigator() {
   const themeContext = useContext(ThemeContext)
   const currentTheme = theme[themeContext.ThemeValue]
@@ -210,43 +364,10 @@ function BottomTabNavigator() {
   const { profile: userProfile } = useContext(UserContext)
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused, color, size }) => {
-          // synced with BottomTabIcon, make sure to have the same name as icon in BottomTabIcon
-          return <BottomTabIcon name={route.name.toLowerCase()} size={focused ? '24' : size} color={color} />
-        },
-        tabBarBackground: () => (
-          <BlurView
-            tint={Platform.OS === 'ios' ? 'systemChromeMaterial' : 'light'}
-            intensity={100}
-            style={StyleSheet.absoluteFill}
-          />
-        ),
-        tabBarStyle: {
-          position: 'absolute',
-          left: 20,
-          right: 20,
-          bottom: Platform.OS === 'ios' ? 34 : 16,
-          borderRadius: 36,
-          paddingHorizontal: 12,
-          paddingVertical: 10,
-          height: Platform.OS === 'ios' ? 80 : 70,
-          backgroundColor: Platform.OS === 'ios' ? 'transparent' : 'rgba(255,255,255,0.75)',
-          borderTopWidth: 0,
-          borderWidth: Platform.OS === 'ios' ? 0.5 : 0,
-          borderColor: 'rgba(255,255,255,0.35)',
-          elevation: 20,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 12 },
-          shadowOpacity: 0.18,
-          shadowRadius: 32,
-          overflow: 'hidden'
-        },
-        tabBarActiveTintColor: '#EB1700',
-        tabBarInactiveTintColor: '#6B6B6B',
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', marginTop: 2 },
+      tabBar={(props) => <LiquidGlassTabBar {...props} />}
+      screenOptions={{
         headerRight: () => <RightButton icon='cart' iconColor={currentTheme.iconColor} menuHeader={false} t={t} />
-      })}
+      }}
     >
       <Tab.Screen
         name='Discovery'
