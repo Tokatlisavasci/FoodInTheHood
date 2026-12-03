@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationContainer } from '@react-navigation/native'
 import { CardStyleInterpolators, createStackNavigator } from '@react-navigation/stack'
@@ -212,11 +212,20 @@ function LiquidGlassTabBar({ state, descriptors, navigation }) {
   const indicatorScale = useRef(new Animated.Value(1)).current
   const activeIndexRef = useRef(state.index)
   const barWidthRef = useRef(barWidth)
+  const navigationRef = useRef(navigation)
+  const stateRef = useRef(state)
+  const tabCountRef = useRef(tabCount)
   const tabWidth = barWidth / tabCount
 
   useEffect(() => {
     barWidthRef.current = barWidth
   }, [barWidth])
+
+  useEffect(() => {
+    navigationRef.current = navigation
+    stateRef.current = state
+    tabCountRef.current = tabCount
+  }, [navigation, state, tabCount])
 
   useEffect(() => {
     activeIndexRef.current = state.index
@@ -230,16 +239,18 @@ function LiquidGlassTabBar({ state, descriptors, navigation }) {
   }, [state.index, barWidth, tabCount])
 
   const navigateToIndex = (index) => {
+    const st = stateRef.current
+    const nav = navigationRef.current
     const clamped = Math.max(0, Math.min(tabCount - 1, index))
-    const route = state.routes[clamped]
-    const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true })
-    if (!event.defaultPrevented && state.index !== clamped) {
-      navigation.navigate(route.name)
+    const route = st.routes[clamped]
+    const event = nav.emit({ type: 'tabPress', target: route.key, canPreventDefault: true })
+    if (!event.defaultPrevented && st.index !== clamped) {
+      nav.navigate(route.name)
     }
   }
 
-  const panResponder = useRef(
-    PanResponder.create({
+  const panResponder = useMemo(
+    () => PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderGrant: (evt) => {
@@ -283,8 +294,9 @@ function LiquidGlassTabBar({ state, descriptors, navigation }) {
         Animated.spring(indicatorX, { toValue: activeIndexRef.current * tw, useNativeDriver: true }).start()
         Animated.spring(indicatorScale, { toValue: 1, useNativeDriver: true }).start()
       }
-    })
-  ).current
+    }),
+    [tabCount]
+  )
 
   return (
     <View
