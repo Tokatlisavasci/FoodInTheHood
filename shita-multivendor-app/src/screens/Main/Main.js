@@ -453,8 +453,8 @@ function Main(props) {
                               return (
                                 <CollectionCard
                                   onPress={() => {
-                                    navigation.navigate('Store', {
-                                      collection: item.name
+                                                                        navigation.navigate('Restaurants', {
+                                      collection: item.name
                                     })
                                   }}
                                   image={item?.image}

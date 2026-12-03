@@ -3,6 +3,7 @@ import { hashPassword } from '../utils/crypto';
 import { Restaurant } from '../models/Restaurant';
 import { Food } from '../models/Food';
 import { Category } from '../models/Category';
+import { Cuisine } from '../models/Cuisine';
 
 const API_BASE = 'https://funapi.dev/api/delivery/v1';
 
@@ -22,8 +23,15 @@ interface FunMenuItem {
   price: number;
 }
 
+function cuisineImage(cuisine: string): string {
+  return `https://loremflickr.com/600/400/${encodeURIComponent(cuisine)},food,restaurant`;
+}
+
+function foodImage(name: string): string {
+  return `https://loremflickr.com/600/400/${encodeURIComponent(name)},food,meal`;
+}
+
 export async function seedDatabase(): Promise<void> {
-  // Ensure admin user exists
   let admin = await User.findOne({ email: 'admin@shita.com' });
   if (!admin) {
     const hashed = await hashPassword('admin123');
@@ -53,14 +61,36 @@ export async function seedDatabase(): Promise<void> {
     return;
   }
 
+  // Seed restaurant cuisines
+  const cuisineSet = new Set(restaurants.map((r) => r.cuisine));
+  for (const c of cuisineSet) {
+    const exists = await Cuisine.findOne({ name: c, shopType: 'restaurant' });
+    if (!exists) {
+      await Cuisine.create({ name: c, image: cuisineImage(c), shopType: 'restaurant' });
+      console.log('Created cuisine', c);
+    } else {
+      exists.image = cuisineImage(c);
+      await exists.save();
+    }
+  }
+  // Seed grocery cuisines
+  for (const g of ['Produce', 'Dairy', 'Bakery', 'Beverages', 'Snacks']) {
+    const exists = await Cuisine.findOne({ name: g, shopType: 'grocery' });
+    if (!exists) {
+      await Cuisine.create({ name: g, image: `https://loremflickr.com/600/400/${g},grocery`, shopType: 'grocery' });
+      console.log('Created grocery cuisine', g);
+    }
+  }
+
   for (const r of restaurants) {
     const prefix = r.name.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'RES';
     let rest = await Restaurant.findOne({ orderPrefix: prefix });
+    const image = cuisineImage(r.cuisine);
     if (!rest) {
       rest = await Restaurant.create({
         name: r.name,
         slug: r.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''),
-        image: 'https://placehold.co/600x400',
+        image,
         address: '123 Main St',
         location: { type: 'Point', coordinates: [-74.006, 40.7128] },
         orderPrefix: prefix,
@@ -70,7 +100,7 @@ export async function seedDatabase(): Promise<void> {
         owner: vendor._id,
         deliveryFee: r.deliveryFee,
         isActive: true,
-        isAvailable: r.open !== false,
+        isAvailable: true,
         openingTimes: [
           { day: 'SUN', times: [{ startTime: ['00', '00'], endTime: ['23', '59'] }] },
           { day: 'MON', times: [{ startTime: ['00', '00'], endTime: ['23', '59'] }] },
@@ -81,13 +111,19 @@ export async function seedDatabase(): Promise<void> {
           { day: 'SAT', times: [{ startTime: ['00', '00'], endTime: ['23', '59'] }] },
         ],
         rating: r.rating,
-        shopType: r.cuisine,
-        cuisines: [r.cuisine],
+        shopType: 'restaurant',
+        cuisines: [r.cuisine] as any,
       });
       console.log('Created restaurant', r.name);
+    } else {
+      rest.image = image;
+      rest.shopType = 'restaurant';
+      rest.cuisines = [r.cuisine] as any;
+      rest.isAvailable = true;
+      await rest.save();
+      console.log('Updated restaurant', r.name);
     }
 
-    // Fetch menu
     let menuItems: FunMenuItem[] = [];
     try {
       const menuRes = await fetch(`${API_BASE}/restaurants/${r.id}/menu`);
@@ -103,7 +139,7 @@ export async function seedDatabase(): Promise<void> {
         await Food.create({
           title: item.name,
           description: item.name,
-          image: 'https://placehold.co/600x400',
+          image: foodImage(item.name),
           restaurant: rest._id,
           category: category._id,
           variations: [{ title: 'Regular', price: item.price, discounted: 0 }],
@@ -111,6 +147,9 @@ export async function seedDatabase(): Promise<void> {
           isAvailable: true,
         });
         console.log('Created food', item.name);
+      } else {
+        exists.image = foodImage(item.name);
+        await exists.save();
       }
     }
   }
