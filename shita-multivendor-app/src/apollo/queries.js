@@ -690,7 +690,7 @@ export const topRatedVendorsInfoPreview = `query TopRatedVendors($latitude: Floa
   }
 }`
 
-export const restaurant = `query Restaurant($id:ID){
+export const restaurant = `query Restaurant($id:ID!){
   restaurant(id:$id){
     _id
     orderId
