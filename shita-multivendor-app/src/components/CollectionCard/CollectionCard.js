@@ -1,11 +1,10 @@
 import React, { useContext } from 'react'
-import { Image, TouchableOpacity, View, Text } from 'react-native'
+import { TouchableOpacity, View, Text } from 'react-native'
 import TextDefault from '../Text/TextDefault/TextDefault'
 import ThemeContext from '../../ui/ThemeContext/ThemeContext'
 import { theme } from '../../utils/themeColors'
 import styles from './styles'
 import Ripple from 'react-native-material-ripple'
-import { IMAGE_LINK } from '../../utils/constants'
 
 const getCuisineEmoji = (name) => {
   const n = (name || '').toLowerCase()
@@ -22,38 +21,39 @@ const getCuisineEmoji = (name) => {
   return '🍽️'
 }
 
-const CollectionCard = ({ onPress, image, name }) => {
+const CollectionCard = ({ onPress, name }) => {
   const themeContext = useContext(ThemeContext)
   const currentTheme = theme[themeContext.ThemeValue]
-  const imageUri = image || IMAGE_LINK
 
   return (
     <Ripple
       activeOpacity={0.8}
       onPress={onPress}
-      style={styles(currentTheme).collectionCard}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: currentTheme?.themeBackground || '#F2F2F2',
+        borderRadius: 24,
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        marginRight: 8,
+        borderWidth: 1,
+        borderColor: currentTheme?.horizontalLine || '#E5E5E5',
+        gap: 6,
+      }}
       rippleColor={'#F5F5F5'}
-      rippleContainerBorderRadius={8}
+      rippleContainerBorderRadius={24}
       rippleDuration={300}
     >
-      <View style={styles().brandImgContainer}>
-        <Image
-          source={{ uri: imageUri }}
-          style={styles().collectionImage}
-          resizeMode='cover'
-        />
-      </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 8, gap: 4 }}>
-        <Text style={{ fontSize: 16 }}>{getCuisineEmoji(name)}</Text>
-        <TextDefault
-          Normal
-          bolder
-          textColor={currentTheme.gray700}
-          isRTL
-        >
-          {name}
-        </TextDefault>
-      </View>
+      <Text style={{ fontSize: 18 }}>{getCuisineEmoji(name)}</Text>
+      <TextDefault
+        Normal
+        bolder
+        textColor={currentTheme?.fontMainColor || '#191919'}
+        isRTL
+      >
+        {name}
+      </TextDefault>
     </Ripple>
   )
 }

@@ -660,14 +660,14 @@ export const restaurantListPreview = `query Restaurants($latitude:Float,$longitu
 }`
 export const topRatedVendorsInfo = gql`
   ${restaurantPreviewFragment}
-  query TopRatedVendors($latitude: Float!, $longitude: Float!) {
+  query TopRatedVendors($latitude: Float, $longitude: Float) {
     topRatedVendorsPreview(latitude: $latitude, longitude: $longitude) {
       ...RestaurantPreviewFields
     }
   }
 `
 
-export const topRatedVendorsInfoPreview = `query TopRatedVendors($latitude: Float!, $longitude: Float!) {
+export const topRatedVendorsInfoPreview = `query TopRatedVendors($latitude: Float, $longitude: Float) {
   topRatedVendors(latitude: $latitude, longitude: $longitude) {
     _id
     name
@@ -977,7 +977,7 @@ export const chat = `query Chat($order: ID!) {
 
 export const recentOrderRestaurantsQuery = gql`
   ${restaurantPreviewFragment}
-  query GetRecentOrderRestaurants($latitude: Float!, $longitude: Float!) {
+  query GetRecentOrderRestaurants($latitude: Float, $longitude: Float) {
     recentOrderRestaurantsPreview(latitude: $latitude, longitude: $longitude) {
       ...RestaurantPreviewFields
     }
@@ -985,7 +985,7 @@ export const recentOrderRestaurantsQuery = gql`
 `
 
 export const recentOrderRestaurantsPreviewQuery = gql`
-  query GetRecentOrderRestaurants($latitude: Float!, $longitude: Float!) {
+  query GetRecentOrderRestaurants($latitude: Float, $longitude: Float) {
     recentOrderRestaurants(latitude: $latitude, longitude: $longitude) {
       _id
       name
@@ -1011,7 +1011,7 @@ export const recentOrderRestaurantsPreviewQuery = gql`
 
 export const mostOrderedRestaurantsQuery = gql`
   ${restaurantPreviewFragment}
-  query GetMostOrderedRestaurants($latitude: Float!, $longitude: Float!, $shopType:String) {
+  query GetMostOrderedRestaurants($latitude: Float, $longitude: Float, $shopType:String) {
     mostOrderedRestaurantsPreview(latitude: $latitude, longitude: $longitude, shopType: $shopType) {
       ...RestaurantPreviewFields
     }
@@ -1019,7 +1019,7 @@ export const mostOrderedRestaurantsQuery = gql`
 `
 
 export const mostOrderedRestaurantsPreviewQuery = gql`
-  query GetMostOrderedRestaurants($latitude: Float!, $longitude: Float!) {
+  query GetMostOrderedRestaurants($latitude: Float, $longitude: Float) {
     mostOrderedRestaurants(latitude: $latitude, longitude: $longitude) {
       _id
       name
