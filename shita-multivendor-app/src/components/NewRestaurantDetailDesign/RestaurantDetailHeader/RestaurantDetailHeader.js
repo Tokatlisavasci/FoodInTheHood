@@ -1,8 +1,6 @@
 import React, { useCallback, useState } from 'react'
-import { View, Image } from 'react-native'
-// import { TouchableOpacity } from 'react-native-gesture-handler'
-import { TouchableOpacity } from 'react-native'
-import ShimmerImage from '../../ShimmerImage/ShimmerImage'
+import { View, Image, ScrollView, TouchableOpacity } from 'react-native'
+import { LinearGradient } from 'expo-linear-gradient'
 import {
   MaterialCommunityIcons,
   FontAwesome5,
@@ -29,14 +27,7 @@ function RestaurantDetailHeader({
   onOpenSearch
 }) {
   const [toggle, setToggle] = useState(false)
-
-  const currentDayShort = new Date()
-    .toLocaleString('en-US', { weekday: 'short' })
-    .toUpperCase()
-
-  const todayOpeningTimes = restaurant?.openingTimes?.find(
-    (opening) => opening.day === currentDayShort
-  )
+  const [selectedFilter, setSelectedFilter] = useState('Featured')
 
   const handleNavigateToReviews = useCallback(() => {
     navigation.navigate('Reviews', {
@@ -50,193 +41,222 @@ function RestaurantDetailHeader({
     })
   }, [navigation, restaurant])
 
-  const isOpen = restaurant?.isAvailable
+  const filters = ['Featured', 'Vegetarian', 'High protein', 'Spicy']
 
   return (
     <View style={styles(currentTheme).mainContainer}>
-      <View style={styles(currentTheme).imageContainer}>
-        <ShimmerImage
-          imageUrl={restaurant?.image}
-          style={styles(currentTheme).mainRestaurantImg}
-        />
-
-        {/* Header icons overlay */}
-        <View style={styles(currentTheme).headerIconsContainer}>
-          <TouchableOpacity
-            activeOpacity={0.7}
-            style={styles(currentTheme).iconButton}
-            onPress={() => navigation.goBack()}
-          >
-            <Ionicons
-              name='arrow-back'
-              color={currentTheme.white}
-              size={scale(17)}
-            />
-          </TouchableOpacity>
-
-          <View style={{ flexDirection: 'row', gap: scale(8) }}>
+      {/* Hero section with red gradient */}
+      <View style={styles(currentTheme).heroContainer}>
+        <LinearGradient
+          colors={['#B91C1C', '#7F1D1D', '#450a0a']}
+          style={styles(currentTheme).heroGradient}
+        >
+          {/* Top nav */}
+          <View style={styles(currentTheme).topNav}>
             <TouchableOpacity
               activeOpacity={0.7}
-              style={styles(currentTheme).iconButton}
-              onPress={onOpenSearch}
+              style={styles(currentTheme).navIconBtn}
+              onPress={() => navigation.goBack()}
             >
-              <Ionicons
-                name='search'
-                size={scale(17)}
-                color={currentTheme.white}
-              />
+              <Ionicons name='arrow-back' color='#FFFFFF' size={scale(18)} />
             </TouchableOpacity>
 
-            <TouchableOpacity
-              activeOpacity={0.7}
-              style={styles(currentTheme).iconButton}
-              onPress={handleNavigateToAbout}
-            >
-              <SimpleLineIcons
-                name='info'
-                size={scale(17)}
-                color={currentTheme.white}
-              />
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row', gap: scale(8) }}>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={styles(currentTheme).navIconBtn}
+                onPress={() => {}}
+              >
+                <Ionicons name='heart-outline' color='#FFFFFF' size={scale(18)} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={styles(currentTheme).navIconBtn}
+                onPress={() => {}}
+              >
+                <Ionicons name='share-outline' color='#FFFFFF' size={scale(18)} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={styles(currentTheme).navIconBtn}
+                onPress={() => {}}
+              >
+                <Ionicons name='ellipsis-horizontal' color='#FFFFFF' size={scale(18)} />
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
 
-        {/* Delivery details overlay */}
-        <View style={styles(currentTheme).deliveryDetailsOverlay}>
-          <View style={styles(currentTheme).detailPill}>
-            <TextDefault textColor={currentTheme.fontMainColor}>
-              {t('deliveryCharges')} {configuration.currencySymbol}
-              {configuration?.deliveryRate}
-            </TextDefault>
-          </View>
+          {/* Hero image */}
+          <Image
+            source={{ uri: restaurant?.image }}
+            style={styles(currentTheme).heroImage}
+            resizeMode='cover'
+          />
 
-          <View style={styles(currentTheme).detailPill}>
-            <TextDefault textColor={currentTheme.fontMainColor}>
-              {t('minimumOrder')} {configuration.currencySymbol}{' '}
-              {restaurant?.minimumOrder}
-            </TextDefault>
-          </View>
-        </View>
-      </View>
-
-      <View style={styles(currentTheme).contentContainer}>
-        {/* Rest of the content remains the same */}
-        <View style={styles(currentTheme).subContainer}>
-          <View style={styles(currentTheme).titleContainer}>
+          {/* Store header info */}
+          <View style={styles(currentTheme).storeHeader}>
             <Image
-              resizeMode='cover'
               source={
                 restaurant?.logo
                   ? { uri: restaurant.logo }
                   : require('../../../assets/images/defaultLogo.png')
               }
-              style={styles(currentTheme).restaurantImg}
+              style={styles(currentTheme).storeAvatar}
             />
-            <TextDefault
-              numberOfLines={1}
-              H3
-              bolder
-              textColor={currentTheme.fontThirdColor}
-              style={{ flex: 1, flexShrink: 1 }}
-            >
-              {restaurant?.name?.substring(0, 25) + '...'}
-            </TextDefault>
+            <View style={{ flex: 1 }}>
+              <TextDefault
+                H2
+                bolder
+                textColor='#FFFFFF'
+                style={{ marginBottom: scale(2) }}
+              >
+                {restaurant?.name}
+              </TextDefault>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: scale(4) }}>
+                <MaterialCommunityIcons
+                  name='motorbike'
+                  size={scale(12)}
+                  color='#FFFFFF'
+                />
+                <TextDefault textColor='#FFFFFF' small>
+                  DashPass • {restaurant?.shopType || 'Restaurant'} • {restaurant?.deliveryTime} min
+                </TextDefault>
+              </View>
+            </View>
           </View>
-          <FavoriteButton iconSize={scale(24)} restaurantId={restaurant?._id} />
-        </View>
+        </LinearGradient>
 
-        <View style={[styles(currentTheme).cuisineContainer, { paddingRight: scale(14) }]}>
-          <TextDefault textColor={currentTheme.fontThirdColor} H5 bold>
-            {toggle
-              ? restaurant?.cuisines?.join(', ')
-              : restaurant?.cuisines?.join(', ').substring(0, 40) + '...'}
-          </TextDefault>
-          {restaurant?.cuisines?.toString()?.length > 40 && (
-            <IconButton
-              icon={toggle ? 'arrow-up' : 'arrow-down'}
-              iconColor='gray'
-              style={{ width: 25 }}
-              onPress={() => setToggle((prev) => !prev)}
-            />
-          )}
-        </View>
-
-        <View style={styles(currentTheme).infoContainer}>
-          <View style={styles(currentTheme).ratingBox}>
-            <FontAwesome5
-              name='smile'
-              size={scale(20)}
-              color={currentTheme.newIconColor}
-            />
-            <TextDefault textColor={currentTheme.fontNewColor} bold H5>
-              {restaurant?.reviewData?.ratings ?? '0'}
-            </TextDefault>
-            <TextDefault textColor={currentTheme.fontNewColor} bold H5>
-              ({restaurant?.reviewData?.total ?? '0'} {t('reviews')})
-            </TextDefault>
-          </View>
-
+        {/* Overlapping pill buttons */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles(currentTheme).pillRow}
+        >
           <TouchableOpacity
-            style={styles(currentTheme).reviewButton}
+            style={styles(currentTheme).pillBtn}
             activeOpacity={0.8}
             onPress={handleNavigateToReviews}
           >
-            <TextDefault bolder textColor={currentTheme.main}>
-              {t('seeReviews')}
+            <FontAwesome5 name='star' size={scale(12)} color='#FFFFFF' />
+            <TextDefault textColor='#FFFFFF' bold small>
+              {restaurant?.reviewData?.ratings ?? '4.7'} ★ ({restaurant?.reviewData?.total ?? '1k+'})
+            </TextDefault>
+            <TextDefault textColor='#FFFFFF' small style={{ opacity: 0.8 }}>
+              See reviews
             </TextDefault>
           </TouchableOpacity>
-        </View>
 
-        <View style={styles(currentTheme).timingContainer}>
-          <View style={styles(currentTheme).ratingBox}>
-            <MaterialCommunityIcons
-              name='timer-outline'
-              size={scale(21)}
-              color={currentTheme.newIconColor}
+          <TouchableOpacity style={styles(currentTheme).pillBtn} activeOpacity={0.8}>
+            <MaterialCommunityIcons name='sparkles' size={scale(14)} color='#FFFFFF' />
+            <TextDefault textColor='#FFFFFF' bold small>
+              Customer favorite
+            </TextDefault>
+            <TextDefault textColor='#FFFFFF' small style={{ opacity: 0.8 }}>
+              #2 in your area
+            </TextDefault>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles(currentTheme).pillBtn} activeOpacity={0.8}>
+            <Image
+              source={{ uri: restaurant?.image }}
+              style={styles(currentTheme).pillThumb}
             />
-            {todayOpeningTimes && (
-              <View style={styles(currentTheme).timingRow}>
-                <TextDefault textColor={currentTheme.fontThirdColor} bold>
-                  {t(todayOpeningTimes?.day)}{' '}
-                </TextDefault>
-                {todayOpeningTimes?.times?.length < 1 ? (
-                  <TextDefault small bold center>
-                    {t('ClosedAllDay')}
-                  </TextDefault>
-                ) : (
-                  todayOpeningTimes?.times?.map((timing, index) => (
-                    <TextDefault
-                      key={index}
-                      textColor={currentTheme.fontThirdColor}
-                      bold
-                    >
-                      {timing.startTime[0]}:{timing.startTime[1]} -{' '}
-                      {timing.endTime[0]}:{timing.endTime[1]}
-                    </TextDefault>
-                  ))
-                )}
-              </View>
-            )}
-          </View>
-          <TouchableOpacity
-            style={styles(currentTheme).statusButton}
-            disabled={true}
+            <TextDefault textColor='#FFFFFF' small>
+              See all
+            </TextDefault>
+          </TouchableOpacity>
+        </ScrollView>
+      </View>
+
+      {/* Middle white section */}
+      <View style={styles(currentTheme).whiteSection}>
+        <TouchableOpacity activeOpacity={0.7}>
+          <TextDefault
+            textColor={currentTheme.fontThirdColor}
+            style={{ textDecorationLine: 'underline' }}
+            small
           >
-            <TextDefault bolder textColor={currentTheme.main}>
-              {!isOpen ? t('Closed') : t('Open')}
+            Service fee {configuration.currencySymbol}2.49 - {configuration.currencySymbol}9.99
+          </TextDefault>
+        </TouchableOpacity>
+
+        {/* Delivery/Pickup toggle + group order */}
+        <View style={styles(currentTheme).toggleRow}>
+          <View style={styles(currentTheme).deliveryToggle}>
+            <TouchableOpacity style={styles(currentTheme).toggleSelected}>
+              <TextDefault textColor='#FFFFFF' bold small>
+                Delivery
+              </TextDefault>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles(currentTheme).toggleUnselected}>
+              <TextDefault textColor={currentTheme.fontThirdColor} bold small>
+                Pickup
+              </TextDefault>
+            </TouchableOpacity>
+          </View>
+          <TouchableOpacity style={styles(currentTheme).groupOrderBtn}>
+            <TextDefault textColor={currentTheme.fontThirdColor} bold small>
+              Group order
             </TextDefault>
           </TouchableOpacity>
         </View>
 
-        <View style={styles(currentTheme).deliveryContainer}>
-          <Bicycle size={24} color={currentTheme.newFontcolor} />
-          <TextDefault textColor={currentTheme.fontNewColor} bold H5>
-            {restaurant?.deliveryTime} {t('Min')}
-          </TextDefault>
+        {/* Delivery info box */}
+        <View style={styles(currentTheme).deliveryInfoBox}>
+          <View style={{ flex: 1 }}>
+            <TextDefault textColor='#E11D48' bold>
+              {configuration.currencySymbol}0 delivery fee
+            </TextDefault>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: scale(4) }}>
+              <TextDefault textColor={currentTheme.fontSecondColor} small>
+                pricing & fees
+              </TextDefault>
+              <Ionicons name='information-circle-outline' size={scale(12)} color={currentTheme.fontSecondColor} />
+            </View>
+          </View>
+          <View style={{ alignItems: 'flex-end' }}>
+            <TextDefault textColor={currentTheme.fontThirdColor} bold>
+              {restaurant?.deliveryTime} min
+            </TextDefault>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: scale(4) }}>
+              <TextDefault textColor={currentTheme.fontSecondColor} small>
+                delivery time
+              </TextDefault>
+              <Ionicons name='chevron-down' size={scale(14)} color={currentTheme.fontSecondColor} />
+            </View>
+          </View>
         </View>
+
+        {/* Search / filter section */}
+        <TextDefault H3 bolder textColor={currentTheme.fontThirdColor} style={{ marginTop: scale(8) }}>
+          What can we help you find?
+        </TextDefault>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: scale(8) }}>
+          <View style={{ flexDirection: 'row', gap: scale(8) }}>
+            {filters.map((f) => (
+              <TouchableOpacity
+                key={f}
+                onPress={() => setSelectedFilter(f)}
+                style={[
+                  styles(currentTheme).filterPill,
+                  selectedFilter === f && styles(currentTheme).filterPillSelected
+                ]}
+              >
+                <TextDefault
+                  small
+                  bold
+                  textColor={selectedFilter === f ? '#FFFFFF' : currentTheme.fontThirdColor}
+                >
+                  {f}
+                </TextDefault>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
       </View>
     </View>
   )
 }
 
-export default React.memo(RestaurantDetailHeader)
+export default React.memo(RestaurantDetailHeader)

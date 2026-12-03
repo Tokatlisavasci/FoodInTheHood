@@ -1,6 +1,5 @@
 import { StyleSheet, Platform } from 'react-native'
 import { scale } from '../../../utils/scaling'
-import { alignment } from '../../../utils/alignment'
 import { StatusBar } from 'react-native'
 
 const STATUSBAR_HEIGHT = Platform.OS === 'ios' ? 44 : StatusBar.currentHeight
@@ -9,151 +8,134 @@ const styles = (props = null) =>
   StyleSheet.create({
     mainContainer: {
       width: '100%',
-      height: '100%',
-      backgroundColor: props?.cardBackground ?? '#181818'
+      backgroundColor: '#FFFFFF'
     },
-    imageContainer: {
+    heroContainer: {
       width: '100%',
-      position: 'relative',
-      height: scale(200)
+      position: 'relative'
     },
-    mainRestaurantImg: {
-      height: '100%',
-      width: '100%'
+    heroGradient: {
+      width: '100%',
+      paddingTop: STATUSBAR_HEIGHT + scale(10),
+      paddingBottom: scale(60),
+      paddingHorizontal: scale(16)
     },
-    headerIconsContainer: {
-      position: 'absolute',
-      top: STATUSBAR_HEIGHT + scale(10),
-      left: 0,
-      right: 0,
-      paddingHorizontal: scale(15),
+    topNav: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      zIndex: 10
+      marginBottom: scale(12)
     },
-    iconButton: {
-      width: scale(32),
-      height: scale(32),
-      borderRadius: scale(16),
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    navIconBtn: {
+      width: scale(36),
+      height: scale(36),
+      borderRadius: scale(18),
+      backgroundColor: 'rgba(0,0,0,0.35)',
       justifyContent: 'center',
       alignItems: 'center'
     },
-    deliveryDetailsOverlay: {
-      position: 'absolute',
-      bottom: scale(10),
+    heroImage: {
       width: '100%',
-      paddingHorizontal: scale(15),
-      flexDirection: 'column',
-      alignItems: 'flex-start',
-      gap: scale(5)
+      height: scale(160),
+      borderRadius: scale(12),
+      marginBottom: scale(12)
     },
-    detailPill: {
-      backgroundColor: props?.themeBackground ?? 'white',
-      borderRadius: scale(20),
-      paddingVertical: scale(5),
-      paddingHorizontal: scale(15),
-      minWidth: '45%',
+    storeHeader: {
+      flexDirection: 'row',
       alignItems: 'center',
-      shadowColor: '#000',
-      shadowOffset: {
-        width: 0,
-        height: 2
-      },
-      shadowOpacity: 0.25,
-      shadowRadius: 3.84,
-      elevation: 5
-    },
-    contentContainer: {
-      padding: scale(15),
       gap: scale(12)
     },
-    subContainer: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%'
+    storeAvatar: {
+      width: scale(48),
+      height: scale(48),
+      borderRadius: scale(24),
+      borderWidth: 2,
+      borderColor: '#FFFFFF',
+      backgroundColor: '#FFFFFF'
     },
-    titleContainer: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
+    pillRow: {
+      position: 'absolute',
+      bottom: -scale(28),
+      left: scale(16),
+      right: scale(16),
+      flexDirection: 'row',
+      gap: scale(8),
+      paddingVertical: scale(4)
+    },
+    pillBtn: {
+      backgroundColor: 'rgba(92,82,73,0.85)',
+      borderRadius: scale(12),
+      paddingHorizontal: scale(12),
+      paddingVertical: scale(8),
+      flexDirection: 'row',
       alignItems: 'center',
-      gap: scale(10),
+      gap: scale(6),
+      minWidth: scale(110)
+    },
+    pillThumb: {
+      width: scale(24),
+      height: scale(24),
+      borderRadius: scale(6)
+    },
+    whiteSection: {
+      backgroundColor: '#FFFFFF',
+      paddingHorizontal: scale(16),
+      paddingTop: scale(40),
+      paddingBottom: scale(16),
+      gap: scale(12)
+    },
+    toggleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: scale(8)
+    },
+    deliveryToggle: {
+      flexDirection: 'row',
+      backgroundColor: '#F0F0F0',
+      borderRadius: scale(20),
+      padding: scale(4),
       flex: 1
     },
-    restaurantImg: {
-      width: scale(50),
-      height: scale(50),
-      borderRadius: scale(8)
+    toggleSelected: {
+      backgroundColor: '#191919',
+      borderRadius: scale(16),
+      paddingVertical: scale(6),
+      paddingHorizontal: scale(14),
+      flex: 1,
+      alignItems: 'center'
     },
-    cuisineContainer: {
-      width: '100%',
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between'
+    toggleUnselected: {
+      paddingVertical: scale(6),
+      paddingHorizontal: scale(14),
+      flex: 1,
+      alignItems: 'center'
     },
-    infoContainer: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%'
-    },
-    ratingBox: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
-      alignItems: 'center',
-      gap: scale(8)
-    },
-    reviewButton: {
-      backgroundColor: props?.newButtonBackground ?? '#FDECEA',
-      borderRadius: scale(4),
-      paddingVertical: scale(8),
-      paddingHorizontal: scale(12)
-    },
-    timingContainer: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%'
-    },
-    timingRow: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
-      alignItems: 'center',
-      gap: scale(5)
-    },
-    statusButton: {
-      backgroundColor: props?.newButtonBackground ?? '#FDECEA',
-      borderRadius: scale(4),
-      paddingVertical: scale(8),
-      paddingHorizontal: scale(12)
-    },
-    deliveryContainer: {
-      flexDirection: props?.isRTL ? 'row-reverse' : 'row',
-      alignItems: 'center',
-      gap: scale(8)
-    },
-    searchContainer: {
-      paddingHorizontal: scale(15),
-      marginTop: scale(10),
-      marginBottom: scale(15)
-    },
-    searchBarContainer: {
-      height: scale(45),
-      backgroundColor: props?.searchBarColor,
-      borderRadius: scale(25),
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: scale(15),
+    groupOrderBtn: {
       borderWidth: 1,
-      borderColor: props?.borderColor
+      borderColor: '#191919',
+      borderRadius: scale(20),
+      paddingVertical: scale(8),
+      paddingHorizontal: scale(14)
     },
-    searchIcon: {
-      marginRight: scale(10),
-      opacity: 0.5
+    deliveryInfoBox: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      backgroundColor: '#FFFFFF',
+      borderWidth: 1,
+      borderColor: '#E5E7EB',
+      borderRadius: scale(12),
+      padding: scale(12)
     },
-    searchText: {
-      fontSize: scale(16),
-      color: props?.fontSecondColor,
-      flex: 1
+    filterPill: {
+      backgroundColor: '#F0F0F0',
+      borderRadius: scale(20),
+      paddingVertical: scale(8),
+      paddingHorizontal: scale(14)
+    },
+    filterPillSelected: {
+      backgroundColor: '#191919'
     }
   })
 
