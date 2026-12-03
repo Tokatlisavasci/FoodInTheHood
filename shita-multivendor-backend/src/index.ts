@@ -7,6 +7,7 @@ import { resolvers } from './graphql/resolvers';
 import { authenticate, AuthContext } from './middleware/auth';
 import { seedDatabase } from './utils/seed';
 import { Restaurant } from './models/Restaurant';
+import { Food } from './models/Food';
 
 // Initialize Apollo Server
 const startServer = async () => {
@@ -14,11 +15,16 @@ const startServer = async () => {
     // Connect to database
     await database.connect();
 
-    // Auto-seed demo data if database is empty
+    // Auto-seed demo data if database is empty or stale
     try {
       const count = await Restaurant.countDocuments();
-      if (count === 0) {
-        console.log('Database empty, seeding demo data...');
+      const stale = await Restaurant.countDocuments({ $or: [{ shopType: null }, { shopType: { $exists: false } }] });
+      if (count === 0 || stale > 0) {
+        console.log('Database empty or stale, seeding demo data...');
+        if (count > 0) {
+          await Food.deleteMany({});
+          await Restaurant.deleteMany({});
+        }
         await seedDatabase();
         console.log('Seed complete');
       }
