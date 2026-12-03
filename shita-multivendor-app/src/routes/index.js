@@ -54,6 +54,8 @@ import Reviews from '../screens/Reviews'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import BottomTabIcon from '../components/BottomTabIcon/BottomTabIcon'
 import TextDefault from '../components/Text/TextDefault/TextDefault'
+import { AntDesign } from '@expo/vector-icons'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import Collection from '../screens/Collection/Collection'
 import MapSection from '../screens/MapSection'
@@ -223,7 +225,12 @@ function LiquidGlassTabBar({ state, navigation }) {
           onPress={() => nav.navigate('Search')}
           style={{ flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 28, paddingHorizontal: 16, height: 52, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 8, elevation: 5 }}
         >
-          <TextDefault style={{ color: '#6B7280', flex: 1 }} bold>{t('Search')}</TextDefault>
+          <AntDesign name='search1' size={18} color='#6B7280' />
+          <TextDefault style={{ color: '#6B7280', flex: 1, marginLeft: 8 }} bold>Search Granola Bar</TextDefault>
+          <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 16, paddingHorizontal: 10, paddingVertical: 4, gap: 4 }}>
+            <MaterialCommunityIcons name='auto-fix' size={14} color='#191919' />
+            <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>Ask</TextDefault>
+          </View>
         </TouchableOpacity>
         <TouchableOpacity
           activeOpacity={0.9}
