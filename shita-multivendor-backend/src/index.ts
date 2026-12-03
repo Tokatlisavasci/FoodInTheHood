@@ -32,7 +32,16 @@ const startServer = async () => {
     // Auto-seed demo data if database is empty or stale
     try {
       const count = await Restaurant.countDocuments();
-      const stale = await Restaurant.countDocuments({ $or: [{ shopType: null }, { shopType: { $exists: false } }] });
+      const stale = await Restaurant.countDocuments({
+        $or: [
+          { shopType: null },
+          { shopType: { $exists: false } },
+          { shopType: { $ne: 'restaurant' } },
+          { image: { $regex: 'placehold.co' } },
+          { categories: { $size: 0 } },
+          { categories: { $exists: false } },
+        ],
+      });
       if (count === 0 || stale > 0) {
         console.log('Database empty or stale, seeding demo data...');
         if (count > 0) {

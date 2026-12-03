@@ -351,6 +351,7 @@ export const typeDefs = `#graphql
     description: String
     image: String
     isActive: Boolean!
+    foods: [Food]
     createdAt: Date!
     updatedAt: Date!
   }

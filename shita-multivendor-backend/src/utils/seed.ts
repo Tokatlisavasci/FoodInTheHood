@@ -113,12 +113,14 @@ export async function seedDatabase(): Promise<void> {
         rating: r.rating,
         shopType: 'restaurant',
         cuisines: [r.cuisine] as any,
+        categories: [category._id],
       });
       console.log('Created restaurant', r.name);
     } else {
       rest.image = image;
       rest.shopType = 'restaurant';
       rest.cuisines = [r.cuisine] as any;
+      rest.categories = [category._id] as any;
       rest.isAvailable = true;
       await rest.save();
       console.log('Updated restaurant', r.name);

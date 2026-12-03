@@ -79,6 +79,15 @@ export const restaurantResolvers = {
         throw new NotFoundError('Restaurant');
       }
 
+      // Attach foods to each category for this restaurant
+      if (restaurant.categories && restaurant.categories.length) {
+        const Food = require('../../models/Food').Food;
+        for (const cat of restaurant.categories as any[]) {
+          const foods = await Food.find({ category: cat._id, restaurant: restaurant._id, isActive: true });
+          cat.foods = foods;
+        }
+      }
+
       return restaurant;
     },
 
