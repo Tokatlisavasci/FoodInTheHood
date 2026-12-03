@@ -64,7 +64,6 @@ import { onUseLocalStorage } from '@/lib/utils/methods';
 
 // Styles
 import classes from './app-bar.module.css';
-import { AppLogo } from '@/lib/utils/assets/svgs/logo';
 import { useQuery } from '@apollo/client';
 import { GET_RESTAURANT_PROFILE } from '@/lib/api/graphql';
 import { useLocale, useTranslations } from 'next-intl';
@@ -191,7 +190,9 @@ const AppTopbar = () => {
           </button>
         </div>
         <div onClick={() => onRedirectToPage('/admin/store/dashboard')}>
-          <AppLogo />
+          <span className="text-xl font-extrabold tracking-tight text-[#EB1700]">
+            FoodInTheHood - Admin
+          </span>
         </div>
       </div>
       <div className="hidden items-center space-x-1 md:flex">

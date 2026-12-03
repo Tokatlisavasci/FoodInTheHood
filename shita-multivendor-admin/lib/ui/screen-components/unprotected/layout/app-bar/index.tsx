@@ -6,7 +6,6 @@
 import Link from 'next/link';
 
 // Assets
-import { AppLogo } from '@/lib/utils/assets/svgs/logo';
 
 // Styles
 import classes from './app-bar.module.css';
@@ -17,7 +16,9 @@ const AppTopbar = () => {
       <div>
         <div className="flex flex-row items-center gap-6">
           <Link href="/" className="layout-topbar-log">
-            <AppLogo />
+            <span className="text-xl font-extrabold tracking-tight text-[#EB1700]">
+              FoodInTheHood - Admin
+            </span>
           </Link>
         </div>
       </div>
