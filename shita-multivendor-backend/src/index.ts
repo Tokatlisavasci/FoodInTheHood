@@ -5,12 +5,26 @@ import database from './config/database';
 import { typeDefs } from './graphql/typeDefs';
 import { resolvers } from './graphql/resolvers';
 import { authenticate, AuthContext } from './middleware/auth';
+import { seedDatabase } from './utils/seed';
+import { Restaurant } from './models/Restaurant';
 
 // Initialize Apollo Server
 const startServer = async () => {
   try {
     // Connect to database
     await database.connect();
+
+    // Auto-seed demo data if database is empty
+    try {
+      const count = await Restaurant.countDocuments();
+      if (count === 0) {
+        console.log('Database empty, seeding demo data...');
+        await seedDatabase();
+        console.log('Seed complete');
+      }
+    } catch (seedErr) {
+      console.error('Seed error:', seedErr);
+    }
 
     // Create Apollo Server
     const server = new ApolloServer<AuthContext>({
