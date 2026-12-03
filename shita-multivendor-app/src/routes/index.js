@@ -214,16 +214,21 @@ function LiquidGlassTabBar({ state, navigation }) {
   const nav = navigation
   return (
     <View style={{ position: 'absolute', left: 16, right: 16, bottom: Platform.OS === 'ios' ? 28 : 14 }}>
+      <View style={{ backgroundColor: '#FFFFFF', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 3 }}>
+        <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>
+          {(profile?.name || 'Muzaffer') + ', enjoy $0 delivery fee on your first order'}
+        </TextDefault>
+      </View>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => nav.navigate('Search')}
           style={{ flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 28, paddingHorizontal: 16, height: 52, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 8, elevation: 5 }}
         >
-          <AntDesign name='search1' size={18} color='#6B7280' />
+          <MaterialCommunityIcons name='magnify' size={20} color='#6B7280' />
           <TextDefault style={{ color: '#6B7280', flex: 1, marginLeft: 8 }} bold>Search Granola Bar</TextDefault>
           <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 16, paddingHorizontal: 10, paddingVertical: 4, gap: 4 }}>
-            <MaterialCommunityIcons name='auto-fix' size={14} color='#191919' />
+            <MaterialCommunityIcons name='star-four-points' size={14} color='#191919' />
             <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>Ask</TextDefault>
           </View>
         </TouchableOpacity>

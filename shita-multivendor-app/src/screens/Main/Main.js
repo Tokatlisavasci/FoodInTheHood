@@ -427,14 +427,14 @@ function Main(props) {
                 </TouchableOpacity>
                 <View style={styles(currentTheme).ddHeaderIcons}>
                   <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={{ marginRight: scale(12) }}>
-                    <AntDesign name='user' size={scale(22)} color={currentTheme.fontFourthColor} />
+                    <AntDesign name='user' size={scale(22)} color='#FFFFFF' />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => {}} style={{ marginRight: scale(12), position: 'relative' }}>
-                    <AntDesign name='notification' size={scale(22)} color={currentTheme.fontFourthColor} />
+                    <AntDesign name='notification' size={scale(22)} color='#FFFFFF' />
                     <View style={{ position: 'absolute', top: -2, right: -2, width: scale(8), height: scale(8), borderRadius: scale(4), backgroundColor: '#FFFFFF' }} />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => navigation.navigate('Cart')} style={{ position: 'relative' }}>
-                    <AntDesign name='shoppingcart' size={scale(22)} color={currentTheme.fontFourthColor} />
+                    <AntDesign name='shoppingcart' size={scale(22)} color='#FFFFFF' />
                     {cartCount > 0 && (
                       <View style={styles(currentTheme).ddCartBadge}>
                         <TextDefault textColor='#FFFFFF' bold style={{ fontSize: scale(10) }}>{cartCount}</TextDefault>
@@ -462,8 +462,8 @@ function Main(props) {
                       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: scale(12), paddingVertical: scale(8), gap: scale(10) }}>
                         {topCategories.map((c) => (
                           <TouchableOpacity key={c.id} activeOpacity={0.7} style={{ alignItems: 'center', width: scale(72) }}>
-                            <View style={{ width: scale(56), height: scale(56), borderRadius: scale(16), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
-                              <MaterialCommunityIcons name={c.icon} size={scale(26)} color='#191919' />
+                            <View style={{ width: scale(56), height: scale(56), borderRadius: scale(28), backgroundColor: 'transparent', borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)', justifyContent: 'center', alignItems: 'center' }}>
+                              <MaterialCommunityIcons name={c.icon} size={scale(24)} color='#FFFFFF' />
                             </View>
                             <TextDefault style={{ marginTop: scale(4), fontSize: scale(11), color: '#FFFFFF' }} numberOfLines={1} center>
                               {c.name}
@@ -472,7 +472,7 @@ function Main(props) {
                         ))}
                       </ScrollView>
                       {/* DashPass hero banner (dark) */}
-                      <View style={{ marginHorizontal: scale(16), marginVertical: scale(10), borderRadius: scale(16), overflow: 'hidden', backgroundColor: '#1E1B4B', padding: scale(16), alignItems: 'center' }}>
+                      <View style={{ marginHorizontal: 0, marginVertical: scale(8), borderRadius: 0, overflow: 'hidden', backgroundColor: '#1A1A2E', padding: scale(16), alignItems: 'center' }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: scale(6) }}>
                           <View style={{ width: scale(22), height: scale(22), borderRadius: scale(4), backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center' }}>
                             <TextDefault bold style={{ fontSize: scale(12), color: '#1E1B4B' }}>D</TextDefault>
