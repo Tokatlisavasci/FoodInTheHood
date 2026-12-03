@@ -1,4 +1,5 @@
 import { User } from '../models/User';
+import { hashPassword } from '../utils/crypto';
 import { Restaurant } from '../models/Restaurant';
 import { Food } from '../models/Food';
 import { Category } from '../models/Category';
@@ -22,6 +23,14 @@ interface FunMenuItem {
 }
 
 export async function seedDatabase(): Promise<void> {
+  // Ensure admin user exists
+  let admin = await User.findOne({ email: 'admin@shita.com' });
+  if (!admin) {
+    const hashed = await hashPassword('admin123');
+    admin = await User.create({ name: 'Admin', email: 'admin@shita.com', password: hashed, role: 'ADMIN', isActive: true });
+    console.log('Created admin user');
+  }
+
   let vendor = await User.findOne({ email: 'demo@vendor.com' });
   if (!vendor) {
     vendor = await User.create({ name: 'Demo Vendor', email: 'demo@vendor.com', password: 'vendor123', role: 'VENDOR', isActive: true });

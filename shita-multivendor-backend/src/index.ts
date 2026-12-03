@@ -8,12 +8,26 @@ import { authenticate, AuthContext } from './middleware/auth';
 import { seedDatabase } from './utils/seed';
 import { Restaurant } from './models/Restaurant';
 import { Food } from './models/Food';
+import { User } from './models/User';
+import { hashPassword } from './utils/crypto';
 
 // Initialize Apollo Server
 const startServer = async () => {
   try {
     // Connect to database
     await database.connect();
+
+    // Ensure admin user exists
+    try {
+      const adminCount = await User.countDocuments({ role: 'ADMIN' });
+      if (adminCount === 0) {
+        const hashed = await hashPassword('admin123');
+        await User.create({ name: 'Admin', email: 'admin@shita.com', password: hashed, role: 'ADMIN', isActive: true });
+        console.log('Created admin user');
+      }
+    } catch (e) {
+      console.error('Admin seed error:', e);
+    }
 
     // Auto-seed demo data if database is empty or stale
     try {
