@@ -704,10 +704,6 @@ export const restaurant = `query Restaurant($id:ID!){
     minimumOrder
     tax
     reviewCount
-    reviewData{
-      total
-      ratings
-    }
     categories{
       _id
       title
@@ -730,25 +726,9 @@ export const restaurant = `query Restaurant($id:ID!){
         }
       }
     }
-    options{
-      _id
-      title
-      description
-      price
-    }
-    addons{
-      _id
-      options
-      title
-      description
-      quantityMinimum
-      quantityMaximum
-      
-    }
     zone{
       _id
       title
-      tax
     }
     rating
     isAvailable
@@ -760,7 +740,6 @@ export const restaurant = `query Restaurant($id:ID!){
       }
     }
     phone
-    restaurantUrl
     cuisines
     stripeDetailsSubmitted
   }
