@@ -56,13 +56,6 @@ function Location({
     <TouchableOpacity onPress={onLocationPress} >
       <View style={styles(currentTheme).headerTitleContainer}>
         <View style={{ flexDirection: currentTheme?.isRTL ? 'row-reverse' : 'row' , alignItems: 'center', justifyContent: 'center', marginHorizontal: scale(10), gap: 5 }}>
-          <View style={[styles().locationIcon, locationIconGray]}>
-            <EvilIcons
-              name="location"
-              size={scale(20)}
-              color={currentTheme.secondaryText}
-            />
-          </View>
           <View style={styles(currentTheme).headerContainer}>
             <View>
               <TextDefault textColor={locationParam} numberOfLines={1} H5 bolder isRTL>

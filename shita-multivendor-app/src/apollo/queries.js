@@ -616,8 +616,8 @@ export const restaurantList = `query Restaurants($latitude:Float,$longitude:Floa
   }
 }
 }`
-export const restaurantListPreview = `query Restaurants($latitude:Float,$longitude:Float){
-  nearByRestaurantsPreview(latitude:$latitude,longitude:$longitude){
+export const restaurantListPreview = `query Restaurants($latitude:Float,$longitude:Float,$shopType:String){
+  nearByRestaurantsPreview(latitude:$latitude,longitude:$longitude,shopType:$shopType){
     offers{
       _id
       name
@@ -723,7 +723,9 @@ export const restaurant = `query Restaurant($id:ID!){
           title
           price
           discounted
-          addons
+          addons {
+            _id
+          }
 
         }
       }

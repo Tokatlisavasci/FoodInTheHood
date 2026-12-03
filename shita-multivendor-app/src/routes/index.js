@@ -251,7 +251,7 @@ function LiquidGlassTabBar({ state, descriptors, navigation }) {
 
   const panResponder = useMemo(
     () => PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderGrant: (evt) => {
         const tw = barWidthRef.current / tabCount
@@ -357,13 +357,15 @@ function LiquidGlassTabBar({ state, descriptors, navigation }) {
           const isFocused = state.index === index
           const color = isFocused ? '#EB1700' : '#3C3C43'
           return (
-            <View
+            <TouchableOpacity
               key={route.key}
               accessibilityRole='button'
+              onPress={() => navigateToIndex(index)}
+              activeOpacity={0.8}
               style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: '100%' }}
             >
               <BottomTabIcon name={route.name.toLowerCase()} size={22} color={color} />
-            </View>
+            </TouchableOpacity>
           )
         })}
       </View>

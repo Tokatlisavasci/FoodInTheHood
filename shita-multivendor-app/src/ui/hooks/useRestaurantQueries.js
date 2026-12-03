@@ -90,7 +90,6 @@ export const useRestaurantQueries = (queryType, location, selectedType) => {
 
   if (['grocery', 'restaurant','topPicks'].includes(queryType)) {
     queryVariables.shopType = selectedType || null
-    queryVariables.ip = null
   }
 
   const { data, refetch, networkStatus, loading, error } = useQuery(query, {

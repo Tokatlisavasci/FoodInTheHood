@@ -88,8 +88,7 @@ function Main(props) {
     variables: {
       longitude: location?.longitude || null,
       latitude: location?.latitude || null,
-      shopType: null,
-      ip: null
+      shopType: null
     },
     fetchPolicy: 'network-only'
   })
