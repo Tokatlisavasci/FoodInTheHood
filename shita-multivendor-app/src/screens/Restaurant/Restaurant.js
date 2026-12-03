@@ -77,9 +77,7 @@ function Restaurant(props) {
   const { data, refetch, networkStatus, loading, error } = useRestaurant(propsData._id)
 
   const client = useApolloClient()
-  const { data: popularItems } = useQuery(POPULAR_ITEMS, {
-    variables: { restaurantId }
-  })
+  const popularItems = undefined
 
   const fetchFoodDetails = (itemId) => {
     return client.readFragment({ id: `Food:${itemId}`, fragment: FOOD })

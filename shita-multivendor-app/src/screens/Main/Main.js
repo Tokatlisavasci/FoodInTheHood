@@ -379,30 +379,17 @@ function Main(props) {
           <View style={[styles().flex, styles(currentTheme).screenBackground]}>
             <View style={styles().flex}>
               {/* DoorDash-style address header */}
-              <View style={styles(currentTheme).ddHeader}>
+              <View style={[styles(currentTheme).ddHeader, { justifyContent: 'center', alignItems: 'center' }]}>
                 <TouchableOpacity
                   activeOpacity={0.7}
                   onPress={() => modalRef?.current?.open()}
-                  style={styles(currentTheme).ddAddressRow}
+                  style={[styles(currentTheme).ddAddressRow, { justifyContent: 'center' }]}
                 >
-                  <TextDefault textColor={currentTheme.fontFourthColor} bolder H4 numberOfLines={1}>
+                  <TextDefault textColor={currentTheme.fontFourthColor} bolder H4 numberOfLines={1} style={{ textAlign: 'center' }}>
                     {location?.deliveryAddress || t('Select Location')}
                   </TextDefault>
                   <AntDesign name='down' size={scale(12)} color={currentTheme.fontFourthColor} style={{ marginLeft: scale(4) }} />
                 </TouchableOpacity>
-                <View style={styles(currentTheme).ddHeaderIcons}>
-                  <TouchableOpacity onPress={() => {}} style={{ padding: scale(8) }}>
-                    <AntDesign name='bells' size={scale(20)} color={currentTheme.fontFourthColor} />
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={() => navigation.navigate('Cart')} style={{ padding: scale(8) }}>
-                    <AntDesign name='shoppingcart' size={scale(20)} color={currentTheme.fontFourthColor} />
-                    {cartCount > 0 && (
-                      <View style={styles(currentTheme).ddCartBadge}>
-                        <TextDefault textColor='#FFFFFF' bold style={{ fontSize: scale(10) }}>{cartCount}</TextDefault>
-                      </View>
-                    )}
-                  </TouchableOpacity>
-                </View>
               </View>
               <View style={styles().mainContentContainer}>
                 <View style={[styles().flex, styles().subContainer]}>
@@ -418,7 +405,7 @@ function Main(props) {
                       </TouchableOpacity>
                     </View>
                   ) : restaurantorders?.length > 0 ? (
-                    <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />}>
+                    <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: scale(120) }} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />}>
                       <Banner banners={banners?.banners} />
                       <View style={{ gap: 16 }}>
                         <View>{isLoggedIn && recentOrderRestaurantsVar && recentOrderRestaurantsVar.length > 0 && <>{orderLoading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard orders={sortRestaurantsByOpenStatus(recentOrderRestaurantsVar || [])} loading={orderLoading} error={orderError} title={'Order it again'} queryType='orderAgain' />}</>}</View>
@@ -519,11 +506,7 @@ function Main(props) {
                         </TextDefault>
                       </TouchableOpacity> */}
 
-                      <TouchableOpacity activeOpacity={0.7} onPress={() => setCitiesModalVisible(true)} style={[styles(currentTheme).button, { opacity: 1 }]}>
-                        <TextDefault textColor={currentTheme.color4} style={{ paddingHorizontal: 10 }} bold H7>
-                          {t('Select different location')}
-                        </TextDefault>
-                      </TouchableOpacity>
+
                     </View>
                   )}
                 </View>
