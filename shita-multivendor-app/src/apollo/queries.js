@@ -616,8 +616,8 @@ export const restaurantList = `query Restaurants($latitude:Float,$longitude:Floa
   }
 }
 }`
-export const restaurantListPreview = `query Restaurants($latitude:Float,$longitude:Float,$shopType:String){
-  nearByRestaurantsPreview(latitude:$latitude,longitude:$longitude,shopType:$shopType){
+export const restaurantListPreview = `query Restaurants($latitude:Float,$longitude:Float){
+  nearByRestaurantsPreview(latitude:$latitude,longitude:$longitude){
     offers{
       _id
       name
@@ -636,39 +636,27 @@ export const restaurantListPreview = `query Restaurants($latitude:Float,$longitu
       name
       image
       address
-      username
-      password
+      location{coordinates}
       deliveryTime
       minimumOrder
-      sections
-      rating
-      isActive
-      isAvailable
-      slug
-      stripeDetailsSubmitted
-      commissionRate
       tax
-      notificationToken
-      enableNotification
       shopType
       cuisines
-      keywords
-      tags
-      reviewCount
-      reviewAverage
-      distanceWithCurrentLocation @client
-      freeDelivery @client
-      acceptVouchers @client
-      location{coordinates}
+      rating
+      isAvailable
       openingTimes{
         day
-        times {
+        times{
           startTime
           endTime
         }
       }
+      categories{
+        _id
+        title
+      }
     }
-}
+  }
 }`
 export const topRatedVendorsInfo = gql`
   ${restaurantPreviewFragment}
