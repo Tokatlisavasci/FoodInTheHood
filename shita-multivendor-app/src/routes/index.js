@@ -214,11 +214,6 @@ function LiquidGlassTabBar({ state, navigation }) {
   const nav = navigation
   return (
     <View style={{ position: 'absolute', left: 16, right: 16, bottom: Platform.OS === 'ios' ? 28 : 14 }}>
-      <View style={{ backgroundColor: '#FFFFFF', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 3 }}>
-        <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>
-          {(profile?.name || 'Hey') + ', enjoy $0 delivery fee on your first order'}
-        </TextDefault>
-      </View>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <TouchableOpacity
           activeOpacity={0.9}
@@ -231,20 +226,6 @@ function LiquidGlassTabBar({ state, navigation }) {
             <MaterialCommunityIcons name='auto-fix' size={14} color='#191919' />
             <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>Ask</TextDefault>
           </View>
-        </TouchableOpacity>
-        <TouchableOpacity
-          activeOpacity={0.9}
-          onPress={() => nav.navigate('Discovery')}
-          style={{ marginLeft: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: state.index === 0 ? '#EB1700' : '#FFFFFF', justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 6, elevation: 4 }}
-        >
-          <BottomTabIcon name='discovery' size={20} color={state.index === 0 ? '#FFFFFF' : '#3C3C43'} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          activeOpacity={0.9}
-          onPress={() => nav.navigate('Profile')}
-          style={{ marginLeft: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: state.index === 2 ? '#EB1700' : '#FFFFFF', justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 6, elevation: 4 }}
-        >
-          <BottomTabIcon name='profile' size={20} color={state.index === 2 ? '#FFFFFF' : '#3C3C43'} />
         </TouchableOpacity>
       </View>
     </View>

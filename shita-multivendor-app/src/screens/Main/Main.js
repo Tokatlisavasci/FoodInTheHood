@@ -211,16 +211,8 @@ function Main(props) {
     return () => clearTimeout(timer)
   }, [loading])
   useLayoutEffect(() => {
-    navigation.setOptions(
-      navigationOptions({
-        headerMenuBackground: currentTheme.themeBackground,
-        fontMainColor: currentTheme.darkBgFont,
-        iconColorPink: currentTheme.iconColor,
-        open: onOpen,
-        navigation
-      })
-    )
-  }, [navigation, currentTheme])
+    navigation.setOptions({ headerShown: false })
+  }, [navigation])
 
   const onOpen = () => {
     const modal = modalRef.current
