@@ -24,11 +24,17 @@ interface FunMenuItem {
 }
 
 function cuisineImage(cuisine: string): string {
-  return `https://loremflickr.com/600/400/${encodeURIComponent(cuisine)},food,restaurant`;
+  const c = (cuisine || '').toLowerCase();
+  if (c.includes('chinese')) return 'https://images.unsplash.com/photo-1525755662778-989d0524087e?w=600&h=400&fit=crop';
+  if (c.includes('italian')) return 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop';
+  if (c.includes('mexican')) return 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=400&fit=crop';
+  if (c.includes('japanese')) return 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&h=400&fit=crop';
+  if (c.includes('salad')) return 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop';
+  return 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop';
 }
 
-function foodImage(name: string): string {
-  return `https://loremflickr.com/600/400/${encodeURIComponent(name)},food,meal`;
+function foodImage(_name: string): string {
+  return 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop';
 }
 
 export async function seedDatabase(): Promise<void> {
@@ -77,7 +83,7 @@ export async function seedDatabase(): Promise<void> {
   for (const g of ['Produce', 'Dairy', 'Bakery', 'Beverages', 'Snacks']) {
     const exists = await Cuisine.findOne({ name: g, shopType: 'grocery' });
     if (!exists) {
-      await Cuisine.create({ name: g, image: `https://loremflickr.com/600/400/${g},grocery`, shopType: 'grocery' });
+      await Cuisine.create({ name: g, image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&h=400&fit=crop', shopType: 'grocery' });
       console.log('Created grocery cuisine', g);
     }
   }

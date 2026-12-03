@@ -102,16 +102,16 @@ function Main(props) {
 
   const fallbackCuisines = {
     cuisines: [
-      { _id: 'fc1', name: 'Chinese', image: 'https://loremflickr.com/600/400/chinese,food,restaurant', shopType: 'restaurant' },
-      { _id: 'fc2', name: 'Italian', image: 'https://loremflickr.com/600/400/italian,pizza,food', shopType: 'restaurant' },
-      { _id: 'fc3', name: 'Mexican', image: 'https://loremflickr.com/600/400/mexican,tacos,food', shopType: 'restaurant' },
-      { _id: 'fc4', name: 'Japanese', image: 'https://loremflickr.com/600/400/japanese,bento,food', shopType: 'restaurant' },
-      { _id: 'fc5', name: 'Salads', image: 'https://loremflickr.com/600/400/salad,healthy,bowl', shopType: 'restaurant' },
-      { _id: 'fg1', name: 'Produce', image: 'https://loremflickr.com/600/400/produce,grocery', shopType: 'grocery' },
-      { _id: 'fg2', name: 'Dairy', image: 'https://loremflickr.com/600/400/dairy,milk,grocery', shopType: 'grocery' },
-      { _id: 'fg3', name: 'Bakery', image: 'https://loremflickr.com/600/400/bakery,bread,grocery', shopType: 'grocery' },
-      { _id: 'fg4', name: 'Beverages', image: 'https://loremflickr.com/600/400/beverages,drinks,grocery', shopType: 'grocery' },
-      { _id: 'fg5', name: 'Snacks', image: 'https://loremflickr.com/600/400/snacks,grocery', shopType: 'grocery' }
+      { _id: 'fc1', name: 'Chinese', image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?w=600&h=400&fit=crop', shopType: 'restaurant' },
+      { _id: 'fc2', name: 'Italian', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop', shopType: 'restaurant' },
+      { _id: 'fc3', name: 'Mexican', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=400&fit=crop', shopType: 'restaurant' },
+      { _id: 'fc4', name: 'Japanese', image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&h=400&fit=crop', shopType: 'restaurant' },
+      { _id: 'fc5', name: 'Salads', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop', shopType: 'restaurant' },
+      { _id: 'fg1', name: 'Produce', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=400&fit=crop', shopType: 'grocery' },
+      { _id: 'fg2', name: 'Dairy', image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&h=400&fit=crop', shopType: 'grocery' },
+      { _id: 'fg3', name: 'Bakery', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop', shopType: 'grocery' },
+      { _id: 'fg4', name: 'Beverages', image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&h=400&fit=crop', shopType: 'grocery' },
+      { _id: 'fg5', name: 'Snacks', image: 'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=600&h=400&fit=crop', shopType: 'grocery' }
     ]
   }
   const effectiveCuisines = allCuisines?.cuisines?.length ? allCuisines : fallbackCuisines

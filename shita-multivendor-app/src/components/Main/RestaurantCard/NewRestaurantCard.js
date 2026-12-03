@@ -48,7 +48,17 @@ function NewRestaurantCard(props) {
   })
   const isRestaurantOpen = props?.isOpen
   const isAvailable = props?.isAvailable
-  const imageUri = (props?.image && !props.image.includes('placehold.co')) ? props.image : `https://loremflickr.com/600/400/${encodeURIComponent(props?.name || props?.shopType || 'food')},food,restaurant`
+  const getFallbackImage = (name, shopType) => {
+    const n = (name || '').toLowerCase()
+    const s = (shopType || '').toLowerCase()
+    if (n.includes('wok') || s === 'chinese') return 'https://images.unsplash.com/photo-1525755662778-989d0524087e?w=600&h=400&fit=crop'
+    if (n.includes('pizza') || s === 'italian') return 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop'
+    if (n.includes('taco') || s === 'mexican') return 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=400&fit=crop'
+    if (n.includes('bento') || s === 'japanese') return 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&h=400&fit=crop'
+    if (n.includes('green') || n.includes('bowl') || s === 'salads') return 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop'
+    return 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop'
+  }
+  const imageUri = (props?.image && !props.image.includes('placehold.co') && !props.image.includes('loremflickr')) ? props.image : getFallbackImage(props?.name, props?.shopType)
   const shopType = props?.shopType
 
   const isRestaurantClosed = !isRestaurantOpen || !isAvailable
