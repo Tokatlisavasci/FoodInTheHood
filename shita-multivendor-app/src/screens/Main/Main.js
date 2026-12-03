@@ -114,6 +114,8 @@ function Main(props) {
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const scrollY = useRef(new Animated.Value(0)).current
+  const darkOpacity = scrollY.interpolate({ inputRange: [200, 340], outputRange: [1, 0], extrapolate: 'clamp' })
+  const lightOpacity = scrollY.interpolate({ inputRange: [220, 340], outputRange: [0, 1], extrapolate: 'clamp' })
   const modalRef = useRef(null)
   const navigation = useNavigation()
   const themeContext = useContext(ThemeContext)
@@ -426,9 +428,8 @@ function Main(props) {
         <ErrorView refetchFunctions={[refetchRestaurants, refetchBanners]} />
       ) : (
                 <SafeAreaView edges={['bottom', 'left', 'right']} style={styles().flex}>
-                      <View style={[styles().flex, { backgroundColor: '#1A1A2E' }]}>
-            {scrolled && (
-              <View style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20, backgroundColor: '#FFFFFF', paddingHorizontal: scale(12), paddingVertical: scale(8), borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}>
+                      <View style={[styles().flex, { backgroundColor: '#FFFFFF' }]}>
+            <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20, backgroundColor: '#FFFFFF', paddingHorizontal: scale(12), paddingVertical: scale(8), borderBottomWidth: 1, borderBottomColor: '#E5E7EB', opacity: lightOpacity, pointerEvents: scrolled ? 'auto' : 'none' }}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: scale(10) }}>
                   {topCategories.map((c) => (
                     <TouchableOpacity key={c.id} activeOpacity={0.7} style={{ alignItems: 'center', width: scale(64) }}>
@@ -441,17 +442,16 @@ function Main(props) {
                     </TouchableOpacity>
                   ))}
                 </ScrollView>
-              </View>
-            )}
+              </Animated.View>
             <View style={styles().flex}>
               {/* DoorDash-style header: location left, profile/notifications/cart right */}
-              {!scrolled && (
+              <Animated.View style={{ opacity: darkOpacity }}>
               <View style={[styles(currentTheme).ddHeader, { backgroundColor: '#1A1A2E' }]}>
                 <TouchableOpacity activeOpacity={0.7} onPress={() => modalRef?.current?.open()} style={styles(currentTheme).ddAddressRow}>
-                  <TextDefault textColor={currentTheme.fontFourthColor} bolder H4 numberOfLines={1}>
+                  <TextDefault textColor='#FFFFFF' bolder H4 numberOfLines={1}>
                     {location?.deliveryAddress || '1 York Crt'}
                   </TextDefault>
-                  <AntDesign name='down' size={scale(12)} color={currentTheme.fontFourthColor} style={{ marginLeft: scale(4) }} />
+                  <AntDesign name='down' size={scale(12)} color='#FFFFFF' style={{ marginLeft: scale(4) }} />
                 </TouchableOpacity>
                 <View style={styles(currentTheme).ddHeaderIcons}>
                   <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={{ marginRight: scale(12) }}>
@@ -471,7 +471,7 @@ function Main(props) {
                   </TouchableOpacity>
                 </View>
               </View>
-              )}
+              </Animated.View>
               <View style={styles().mainContentContainer}>
                 <View style={[styles().flex, styles().subContainer]}>
                                     {loading && !loadingTimedOut ? (

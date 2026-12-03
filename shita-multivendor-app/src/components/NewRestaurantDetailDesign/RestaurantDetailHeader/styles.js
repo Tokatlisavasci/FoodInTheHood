@@ -12,13 +12,30 @@ const styles = (props = null) =>
     },
     heroContainer: {
       width: '100%',
-      position: 'relative'
+      position: 'relative',
+      height: scale(300)
+    },
+    heroImageBg: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      width: '100%',
+      height: '100%'
     },
     heroGradient: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
       width: '100%',
+      height: '100%',
       paddingTop: STATUSBAR_HEIGHT + scale(10),
       paddingBottom: scale(60),
-      paddingHorizontal: scale(16)
+      paddingHorizontal: scale(16),
+      justifyContent: 'flex-end'
     },
     topNav: {
       flexDirection: 'row',

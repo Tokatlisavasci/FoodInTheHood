@@ -45,10 +45,15 @@ function RestaurantDetailHeader({
 
   return (
     <View style={styles(currentTheme).mainContainer}>
-      {/* Hero section with red gradient */}
+      {/* Hero section with store image */}
       <View style={styles(currentTheme).heroContainer}>
+        <Image
+          source={{ uri: restaurant?.image }}
+          style={styles(currentTheme).heroImageBg}
+          resizeMode='cover'
+        />
         <LinearGradient
-          colors={['#B91C1C', '#7F1D1D', '#450a0a']}
+          colors={['rgba(0,0,0,0.15)', 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0.85)']}
           style={styles(currentTheme).heroGradient}
         >
           {/* Top nav */}
@@ -85,13 +90,6 @@ function RestaurantDetailHeader({
               </TouchableOpacity>
             </View>
           </View>
-
-          {/* Hero image */}
-          <Image
-            source={{ uri: restaurant?.image }}
-            style={styles(currentTheme).heroImage}
-            resizeMode='cover'
-          />
 
           {/* Store header info */}
           <View style={styles(currentTheme).storeHeader}>
