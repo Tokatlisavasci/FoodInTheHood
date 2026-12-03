@@ -46,6 +46,20 @@ const startServer = async () => {
       console.error('Seed error:', seedErr);
     }
 
+    // Ensure existing restaurants have opening times (so mobile shows them as open)
+    try {
+      const allDays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => ({
+        day: d,
+        times: [{ startTime: ['00', '00'], endTime: ['23', '59'] }],
+      }));
+      await Restaurant.updateMany(
+        { $or: [{ openingTimes: { $exists: false } }, { openingTimes: { $size: 0 } }] },
+        { $set: { openingTimes: allDays, isAvailable: true } }
+      );
+    } catch (e) {
+      console.error('Opening times migration error:', e);
+    }
+
     // Create Apollo Server
     const server = new ApolloServer<AuthContext>({
       typeDefs,
