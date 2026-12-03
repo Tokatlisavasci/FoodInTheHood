@@ -110,16 +110,12 @@ export const restaurantResolvers = {
 
     nearByRestaurants: async (
       _: any,
-      { latitude, longitude, limit = 20 }: { latitude: number; longitude: number; limit?: number }
+      { latitude, longitude, limit = 20 }: { latitude?: number; longitude?: number; limit?: number }
     ) => {
-      if (!validateCoordinates(latitude, longitude)) {
-        throw new ValidationError('Invalid coordinates');
-      }
+      let query: any = { isActive: true, isAvailable: true };
 
-      const restaurants = await Restaurant.find({
-        isActive: true,
-        isAvailable: true,
-        location: {
+      if (latitude != null && longitude != null && validateCoordinates(latitude, longitude)) {
+        query.location = {
           $near: {
             $geometry: {
               type: 'Point',
@@ -127,13 +123,53 @@ export const restaurantResolvers = {
             },
             $maxDistance: 50000, // 50km
           },
-        },
-      })
+        };
+      }
+
+      let restaurants = await Restaurant.find(query)
         .populate('categories')
         .populate('zone')
         .limit(limit);
 
+      // Fallback: if geo query returns nothing, return all active restaurants
+      if (restaurants.length === 0 && latitude != null && longitude != null) {
+        restaurants = await Restaurant.find({ isActive: true, isAvailable: true })
+          .populate('categories')
+          .populate('zone')
+          .limit(limit);
+      }
+
       return restaurants;
+    },
+
+    nearByRestaurantsPreview: async (
+      _: any,
+      { latitude, longitude, shopType }: { latitude?: number; longitude?: number; shopType?: string }
+    ) => {
+      let restList: any[] = [];
+      if (latitude != null && longitude != null) {
+        const query: any = { isActive: true, isAvailable: true };
+        if (validateCoordinates(latitude, longitude)) {
+          query.location = {
+            $near: {
+              $geometry: { type: 'Point', coordinates: [longitude, latitude] },
+              $maxDistance: 50000,
+            },
+          };
+        }
+        restList = await Restaurant.find(query).populate('categories').populate('zone').limit(20);
+        if (restList.length === 0) {
+          restList = await Restaurant.find({ isActive: true, isAvailable: true }).populate('categories').populate('zone').limit(20);
+        }
+      } else {
+        restList = await Restaurant.find({ isActive: true, isAvailable: true }).populate('categories').populate('zone').limit(20);
+      }
+
+      if (shopType) {
+        restList = restList.filter((r: any) => !r.shopType || r.shopType === shopType);
+      }
+
+      return { offers: [], sections: [], restaurants: restList };
     },
 
     topRatedVendors: async (_: any, { limit = 10 }: { limit?: number }) => {

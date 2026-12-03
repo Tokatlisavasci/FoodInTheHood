@@ -12,7 +12,8 @@ export const typeDefs = `#graphql
     restaurants(page: Int, limit: Int, search: String): RestaurantPagination!
     restaurant(id: ID!): Restaurant
     restaurantByOwner(id: ID!): RestaurantOwner
-    nearByRestaurants(latitude: Float!, longitude: Float!, limit: Int): [Restaurant!]!
+    nearByRestaurants(latitude: Float, longitude: Float, limit: Int): [Restaurant!]!
+    nearByRestaurantsPreview(latitude: Float, longitude: Float, shopType: String): NearByRestaurantsResponse!
     topRatedVendors(limit: Int): [Restaurant!]!
     
     # Orders
@@ -177,6 +178,25 @@ export const typeDefs = `#graphql
     bussinessRegNo: String
     companyRegNo: String
     taxRate: Float
+  }
+
+  type NearByRestaurantsResponse {
+    offers: [Offer!]
+    sections: [Section!]
+    restaurants: [Restaurant!]
+  }
+
+  type Offer {
+    _id: ID
+    name: String
+    tag: String
+    restaurants: [String]
+  }
+
+  type Section {
+    _id: ID
+    name: String
+    restaurants: [String]
   }
 
   type Restaurant {
