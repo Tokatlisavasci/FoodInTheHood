@@ -60,7 +60,8 @@ import Account from '../screens/Account/Account'
 import EditName from '../components/Account/EditName/EditName'
 import SearchScreen from '../screens/Search/SearchScreen'
 import UserContext from '../context/User'
-import { Easing, Platform } from 'react-native'
+import { Easing, Platform, StyleSheet } from 'react-native'
+import { BlurView } from 'expo-blur'
 import CategoryPage from '../components/SubCategoryPage/SubCategoryPage'
 // import HypCheckout from '../screens/Hyp/HypCheckout'
 import NewRestaurantDetailDesign from '../components/NewRestaurantDetailDesign/RestaurantDetailDesign'
@@ -214,20 +215,29 @@ function BottomTabNavigator() {
           // synced with BottomTabIcon, make sure to have the same name as icon in BottomTabIcon
           return <BottomTabIcon name={route.name.toLowerCase()} size={focused ? '24' : size} color={color} />
         },
+        tabBarBackground: () => (
+          <BlurView
+            tint={Platform.OS === 'ios' ? 'systemChromeMaterial' : 'light'}
+            intensity={90}
+            style={StyleSheet.absoluteFill}
+          />
+        ),
         tabBarStyle: {
+          position: 'absolute',
+          left: 16,
+          right: 16,
+          bottom: Platform.OS === 'ios' ? 24 : 12,
+          borderRadius: 28,
           paddingHorizontal: 8,
-          paddingVertical: 6,
-          paddingBottom: Platform.OS === 'ios' ? 20 : 8,
-          paddingTop: 6,
-          height: Platform.OS === 'ios' ? 80 : 60,
-          backgroundColor: '#FFFFFF',
-          borderTopWidth: 1,
-          borderTopColor: '#E5E7EB',
-          elevation: 8,
+          paddingVertical: 8,
+          height: Platform.OS === 'ios' ? 72 : 64,
+          backgroundColor: Platform.OS === 'ios' ? 'transparent' : 'rgba(255,255,255,0.85)',
+          borderTopWidth: 0,
+          elevation: 12,
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: -2 },
-          shadowOpacity: 0.05,
-          shadowRadius: 4
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: 0.12,
+          shadowRadius: 24
         },
         tabBarActiveTintColor: '#EB1700',
         tabBarInactiveTintColor: '#6B6B6B',
@@ -240,28 +250,6 @@ function BottomTabNavigator() {
         component={Main}
         options={{
           tabBarLabel: t('Home')
-        }}
-      />
-      <Tab.Screen
-        name='Restaurants'
-        component={Menu}
-        options={{
-          tabBarLabel: t('Restaurants')
-        }}
-        initialParams={{
-          selectedType: 'restaurant',
-          queryType: 'restaurant'
-        }}
-      />
-      <Tab.Screen
-        name='Store'
-        component={Menu}
-        options={{
-          tabBarLabel: t('grocery')
-        }}
-        initialParams={{
-          selectedType: 'grocery',
-          queryType: 'grocery'
         }}
       />
       <Tab.Screen
