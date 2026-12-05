@@ -1,7 +1,6 @@
-// import 'expo-dev-client'
 import * as SplashScreen from 'expo-splash-screen'
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { StyleSheet, View, Image, Dimensions } from 'react-native'
 import Animated, {
   Easing,
   runOnJS,
@@ -9,79 +8,69 @@ import Animated, {
   useSharedValue,
   withTiming
 } from 'react-native-reanimated'
-import SplashVideo from './SplashVideo'
 
 export default function AnimatedSplashScreen({ children }) {
-  const opacityAnimation = useSharedValue(1) // Shared value for opacity
-  const scaleAnimation = useSharedValue(1) // Shared value for scale
+  const opacityAnimation = useSharedValue(1)
+  const scaleAnimation = useSharedValue(1)
   const [isAppReady, setAppReady] = useState(false)
-  const [isSplashVideoComplete, setSplashVideoComplete] = useState(false)
-  const [isSplashAnimationComplete, setAnimationComplete] = useState(false)
+  const [isSplashComplete, setSplashComplete] = useState(false)
 
   useEffect(() => {
-    if (isAppReady && isSplashVideoComplete) {
-      // Start fade out and scale down animation when the app is ready and video has completed
+    if (isAppReady) {
       opacityAnimation.value = withTiming(0, {
-        duration: 300,
+        duration: 400,
         easing: Easing.out(Easing.exp)
       })
 
       scaleAnimation.value = withTiming(
-        2,
+        1.05,
         {
-          duration: 300,
+          duration: 400,
           easing: Easing.out(Easing.exp)
         },
         () => {
-          runOnJS(setAnimationComplete)(true) // Update the animation completion state
+          runOnJS(setSplashComplete)(true)
         }
       )
     }
-  }, [isAppReady, isSplashVideoComplete])
+  }, [isAppReady])
 
   const onImageLoaded = useCallback(async () => {
     try {
       await SplashScreen.hideAsync()
-      // Load stuff
-      await Promise.all([])
     } catch (e) {
       // Handle errors
     } finally {
-      setAppReady(true)
+      // Show splash image briefly before fading
+      setTimeout(() => setAppReady(true), 1200)
     }
   }, [])
 
-  const videoElement = useMemo(() => {
-    return (
-      <SplashVideo
-        onLoaded={onImageLoaded}
-        onFinish={() => {
-          setSplashVideoComplete(true) // Mark video as complete
-        }}
-      />
-    )
-  }, [onImageLoaded])
-
   const animatedStyle = useAnimatedStyle(() => {
     return {
-      opacity: opacityAnimation.value, // Use shared value for opacity
-      transform: [{ scale: scaleAnimation.value }] // Use shared value for scale
+      opacity: opacityAnimation.value,
+      transform: [{ scale: scaleAnimation.value }]
     }
   })
 
   return (
     <View style={{ flex: 1 }}>
-      {isSplashAnimationComplete ? children : null}
+      {isSplashComplete ? children : null}
       <Animated.View
         pointerEvents='none'
         style={[
           StyleSheet.absoluteFill,
           animatedStyle,
-          { backgroundColor: 'black' }
+          { backgroundColor: '#FFFFFF' }
         ]}
       >
-        {videoElement}
+        <Image
+          source={require('./../../../assets/splash-custom.png')}
+          style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height }}
+          resizeMode='cover'
+          onLoad={onImageLoaded}
+        />
       </Animated.View>
     </View>
   )
-}
+}

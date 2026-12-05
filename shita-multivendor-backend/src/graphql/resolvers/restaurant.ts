@@ -119,7 +119,7 @@ export const restaurantResolvers = {
 
     nearByRestaurants: async (
       _: any,
-      { latitude, longitude, limit = 20 }: { latitude?: number; longitude?: number; limit?: number }
+      { latitude, longitude, limit = 40 }: { latitude?: number; longitude?: number; limit?: number }
     ) => {
       let query: any = { isActive: true, isAvailable: true };
 
@@ -166,12 +166,12 @@ export const restaurantResolvers = {
             },
           };
         }
-        restList = await Restaurant.find(query).populate('categories').populate('zone').limit(20);
+        restList = await Restaurant.find(query).populate('categories').populate('zone').limit(40);
         if (restList.length === 0) {
-          restList = await Restaurant.find({ isActive: true, isAvailable: true }).populate('categories').populate('zone').limit(20);
+          restList = await Restaurant.find({ isActive: true, isAvailable: true }).populate('categories').populate('zone').limit(40);
         }
       } else {
-        restList = await Restaurant.find({ isActive: true, isAvailable: true }).populate('categories').populate('zone').limit(20);
+        restList = await Restaurant.find({ isActive: true, isAvailable: true }).populate('categories').populate('zone').limit(40);
       }
 
       if (shopType) {
@@ -199,7 +199,7 @@ export const restaurantResolvers = {
         .populate('categories')
         .populate('zone')
         .sort({ rating: -1, reviewCount: -1 })
-        .limit(20);
+        .limit(40);
       return restaurants;
     },
 
@@ -207,7 +207,7 @@ export const restaurantResolvers = {
       const restaurants = await Restaurant.find({ isActive: true, isAvailable: true })
         .populate('categories')
         .populate('zone')
-        .limit(20);
+        .limit(40);
       return restaurants;
     },
 
@@ -218,7 +218,7 @@ export const restaurantResolvers = {
       let restList = await Restaurant.find({ isActive: true, isAvailable: true })
         .populate('categories')
         .populate('zone')
-        .limit(20);
+        .limit(40);
       if (shopType) {
         restList = restList.filter((r: any) => !r.shopType || r.shopType === shopType);
       }

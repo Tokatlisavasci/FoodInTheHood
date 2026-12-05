@@ -19,7 +19,7 @@ import TextDefault from '../Text/TextDefault/TextDefault'
 import RestaurantCompactHeader from './RestaurntCompactHeader/RestaurantCompactHeader'
 import RestaurantDetailSkeleton from './RestaurantDetailSkeleton'
 
-const HEADER_MAX_HEIGHT = Platform.OS === 'ios' ? 520 : 490
+const HEADER_MAX_HEIGHT = Platform.OS === 'ios' ? 720 : 690
 const HEADER_MIN_HEIGHT = Platform.OS === 'ios' ? 120 : 120
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
@@ -149,72 +149,22 @@ function NewRestaurantDetailDesign(props) {
         translucent={true}
       />
 
-      {/* Main Header */}
-      <Animated.View
-        style={[
-          styles(currentTheme).headerContainer,
-          {
-            height: headerHeight,
-            zIndex: 1
-          }
-        ]}
-      >
-        {/* Original Header */}
-        <Animated.View
-          style={{ opacity: headerOpacity }}
-          pointerEvents={collapsedHeaderOpacity._value > 0.1 ? 'none' : 'auto'}
-        >
-          <RestaurantDetailHeader
-            restaurant={mergedRestaurant}
-            configuration={configuration}
-            currentTheme={currentTheme}
-            t={t}
-            navigation={props.navigation}
-            onOpenSearch={handleOpenSearch}
-          />
-        </Animated.View>
-
-        {/* Collapsed Header */}
-        <Animated.View
-          pointerEvents={collapsedHeaderOpacity._value > 0.1 ? 'auto' : 'none'}
-          style={[
-            {
-              opacity: collapsedHeaderOpacity,
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: HEADER_MIN_HEIGHT,
-              zIndex: 999
-            }
-          ]}
-        >
-          <RestaurantCompactHeader
-            navigation={navigation}
-            restaurantData={{ restaurant: mergedRestaurant }}
-            currentTheme={currentTheme}
-            handleOpenSearch={handleOpenSearch}
-            handleNavigateToAbout={handleNavigateToAbout}
-          />
-        </Animated.View>
-      </Animated.View>
-
-      {/* Scrollable Content with Restaurant Sections */}
+      {/* Scrollable Content: header + sections */}
       <Animated.ScrollView
         scrollEventThrottle={16}
-        onScroll={Animated.event(
-          [{ nativeEvent: { contentOffset: { y: scrollOffsetY } } }],
-          { useNativeDriver: false }
-        )}
         style={styles(currentTheme).scrollView}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: scale(120) }}
       >
-        <View
-          style={[
-            styles(currentTheme).contentContainer,
-            { marginTop: HEADER_MAX_HEIGHT }
-          ]}
-        >
+        <RestaurantDetailHeader
+          restaurant={mergedRestaurant}
+          configuration={configuration}
+          currentTheme={currentTheme}
+          t={t}
+          navigation={props.navigation}
+          onOpenSearch={handleOpenSearch}
+        />
+        <View style={styles(currentTheme).contentContainer}>
           <RestaurantSections
             restaurantId={restaurantId}
             configuration={configuration}

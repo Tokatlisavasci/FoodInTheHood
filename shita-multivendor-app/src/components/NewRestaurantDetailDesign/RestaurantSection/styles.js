@@ -4,7 +4,7 @@ import { scale } from '../../../utils/scaling'
 import { Dimensions } from 'react-native'
 
 const { width } = Dimensions.get('window')
-const ITEM_WIDTH = width * 0.35
+const ITEM_WIDTH = width * 0.42
 
 const styles = (props = null) =>
   StyleSheet.create({
@@ -39,7 +39,7 @@ const styles = (props = null) =>
       backgroundColor: props?.popularitemcard,
       borderRadius: scale(16),
       overflow: 'hidden',
-      height: '100px',
+      height: scale(150),
       position: 'relative',
       shadowColor: '#000', // Shadow for iOS
       shadowOffset: { width: 0, height: 4 }, // Shadow offset for iOS
@@ -66,7 +66,7 @@ const styles = (props = null) =>
     },
     popularItemImage: {
       width: '100%',
-      height: scale(100),
+      height: scale(115),
       borderTopLeftRadius: scale(16),
       borderTopRightRadius: scale(16)
     },
@@ -99,7 +99,7 @@ const styles = (props = null) =>
     },
     categoryImage: {
       width: '100%',
-      height: scale(100)
+      height: scale(115)
     },
     categoryTitle: {
       padding: scale(12),

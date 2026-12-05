@@ -128,7 +128,7 @@ function MainNavigator() {
       <NavigationStack.Screen name='ItemDetail' component={ItemDetail} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
       <NavigationStack.Screen name='Cart' component={Cart} options={SLIDE_UP_RIGHT_ANIMATION_FIXED_HEADER} />
       <NavigationStack.Screen name='Checkout' component={Checkout} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
-      <NavigationStack.Screen name='Profile' component={Profile} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
+      <NavigationStack.Screen name='Profile' component={Profile} options={{ headerShown: true, title: 'Profile' }} />
       <NavigationStack.Screen name='Addresses' component={Addresses} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
       <NavigationStack.Screen name='NewAddress' component={NewAddress} />
       <NavigationStack.Screen name='EditAddress' component={EditAddress} />
@@ -181,7 +181,7 @@ function MainNavigator() {
       <NavigationStack.Screen name='MapSection' component={MapSection} options={SLIDE_UP_RIGHT_ANIMATION} />
       <NavigationStack.Screen name='Account' component={Account} options={SLIDE_RIGHT_WITH_CURVE_ANIM} />
       <NavigationStack.Screen name='EditName' component={EditName} />
-      <NavigationStack.Screen name='SearchScreen' component={SearchScreen} />
+      <NavigationStack.Screen name='SearchScreen' component={SearchScreen} options={{ headerShown: true, title: 'Search' }} />
       {/* <NavigationStack.Screen name='HypCheckout' component={HypCheckout} /> */}
     </NavigationStack.Navigator>
   )
@@ -216,7 +216,7 @@ function LiquidGlassTabBar({ state, navigation }) {
     <View style={{ position: 'absolute', left: 16, right: 16, bottom: Platform.OS === 'ios' ? 28 : 14 }}>
       <View style={{ backgroundColor: '#FFFFFF', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 3 }}>
         <TextDefault bold style={{ fontSize: 12, color: '#191919' }}>
-          {(profile?.name || 'Muzaffer') + ', enjoy $0 delivery fee on your first order'}
+          {(profile?.name ? profile.name + ', ' : '') + 'ilk siparişinizde $0 teslimat ücreti keyfini çıkarın'}
         </TextDefault>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -261,13 +261,6 @@ function BottomTabNavigator() {
         component={SearchScreen}
         options={{
           tabBarLabel: t('search')
-        }}
-      />
-      <Tab.Screen
-        name='Profile'
-        component={userProfile ? Profile : CreateAccount}
-        options={{
-          tabBarLabel: t('Account')
         }}
       />
     </Tab.Navigator>

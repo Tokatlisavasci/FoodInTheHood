@@ -103,7 +103,8 @@ const styles = (props = null, hasActiveOrders = false) =>
     },
     overlay: {
       backgroundColor:
-        props != null ? props?.backgroundColor2 : 'rgba(0, 0, 0, 0.5)'
+        props != null ? props?.backgroundColor2 : 'rgba(0, 0, 0, 0.5)',
+      zIndex: 9999
     },
     handle: {
       width: scale(150),

@@ -76,8 +76,8 @@ i18next
   .use(initReactI18next)
   .init({
     compatibilityJSON: 'v3',
-    lng: 'en', // default language
-    fallbackLng: 'en',
+    lng: 'tr', // default language
+    fallbackLng: 'tr',
     resources: languageResources,
     interpolation: {
       escapeValue: false, // React already escapes by default
@@ -91,19 +91,10 @@ const detectAndSetLanguage = async () => {
     const systemLanguage = Localization?.locale?.split('-')[0];
     const availableLanguages = Object.keys(languageResources);
 
-    // Prefer stored language if available, else system language if supported, else fallback to 'en'
-    let languageToUse = 'en';
-    if (storedLanguage && availableLanguages.includes(storedLanguage)) {
-      languageToUse = storedLanguage;
-    } else if (availableLanguages.includes(systemLanguage)) {
-      languageToUse = systemLanguage;
-    }
-
+    // Force Turkish as requested
+    const languageToUse = 'tr';
+    await AsyncStorage.setItem('shita-language', 'tr');
     await i18next.changeLanguage(languageToUse);
-
-    // Optionally clear stored language keys if you want fresh detection next time
-    await AsyncStorage.removeItem('shita-language');
-    await AsyncStorage.removeItem('shita-language-name');
   } catch (error) {
     console.error('Error detecting or setting language:', error);
   }

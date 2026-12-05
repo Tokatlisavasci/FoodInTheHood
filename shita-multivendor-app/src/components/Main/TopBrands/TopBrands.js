@@ -53,7 +53,7 @@ function TopBrands(props) {
   )
 
   if (loading) return <TopBrandsLoadingUI />
-  if (error) return <Text style={styles().margin}>Error: {error.message}</Text>
+  if (error) return null
 
   const restaurantBrands = data?.topRatedVendorsPreview?.filter((item) => item.shopType === 'restaurant')
 
@@ -67,20 +67,7 @@ function TopBrands(props) {
             <TextDefault numberOfLines={1} textColor={currentTheme.fontFourthColor} bolder H4>
               {t('Our brands')}
             </TextDefault>
-            <TouchableOpacity
-              style={styles(currentTheme).seeAllBtn}
-              activeOpacity={0.8}
-              onPress={() => {
-                navigation.navigate('Menu', {
-                  selectedType: '',
-                  queryType: 'topBrands'
-                })
-              }}
-            >
-              <TextDefault H5 bolder textColor={currentTheme.main}>
-                {t('SeeAll')}
-              </TextDefault>
-            </TouchableOpacity>
+
           </View>
           <View style={{ ...alignment.PRsmall }}>
             <FlatList
@@ -105,21 +92,7 @@ function TopBrands(props) {
             <TextDefault numberOfLines={1} textColor={currentTheme.fontFourthColor} bolder H4>
               {t('Top Restaurant Brands')}
             </TextDefault>
-            <TouchableOpacity
-              style={styles(currentTheme).seeAllBtn}
-              activeOpacity={0.8}
-              onPress={() => {
-                navigation.navigate('Menu', {
-                  selectedType: 'restaurant',
-                  queryType: 'topBrands',
-                  shopType: 'restaurant'
-                })
-              }}
-            >
-              <TextDefault H5 bolder textColor={currentTheme.main}>
-                {t('SeeAll')}
-              </TextDefault>
-            </TouchableOpacity>
+
           </View>
           <View style={{ ...alignment.PRsmall, height: height * 0.384 }}>
             <FlatList
@@ -145,21 +118,7 @@ function TopBrands(props) {
             <TextDefault numberOfLines={1} textColor={currentTheme.fontFourthColor} bolder H4>
               {t('Top Grocery Brands')}
             </TextDefault>
-            <TouchableOpacity
-              style={styles(currentTheme).seeAllBtn}
-              activeOpacity={0.8}
-              onPress={() => {
-                navigation.navigate('Menu', {
-                  selectedType: 'grocery',
-                  queryType: 'topBrands',
-                  shopType: 'grocery'
-                })
-              }}
-            >
-              <TextDefault H5 bolder textColor={currentTheme.main}>
-                {t('SeeAll')}
-              </TextDefault>
-            </TouchableOpacity>
+
           </View>
           <View style={{ ...alignment.PRsmall }}>
             <FlatList

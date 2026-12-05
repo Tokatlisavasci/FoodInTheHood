@@ -306,7 +306,7 @@ const RestaurantSections = ({
           <Ionicons name='add' size={scale(16)} color={currentTheme.fontWhite} />
         </TouchableOpacity>
 
-        <ShimmerImage imageUrl={item.image} style={styles(currentTheme).popularItemImage} resizeMode='cover' />
+        <ShimmerImage imageUrl={item.image || restaurant?.image} style={styles(currentTheme).popularItemImage} resizeMode='cover' />
         <View style={styles(currentTheme).popularItemInfo}>
           <TextDefault style={styles(currentTheme).priceText}>
             {configuration.currencySymbol} {displayPrice}

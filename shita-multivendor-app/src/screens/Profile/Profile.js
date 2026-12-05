@@ -29,7 +29,7 @@ import TextDefault from '../../components/Text/TextDefault/TextDefault'
 import { alignment } from '../../utils/alignment'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import analytics from '../../utils/analytics'
-import { Entypo } from '@expo/vector-icons'
+import { Entypo, Ionicons } from '@expo/vector-icons'
 
 import { useTranslation } from 'react-i18next'
 import Spinner from '../../components/Spinner/Spinner'
@@ -145,6 +145,14 @@ function Profile(props) {
           setModalVisible(false)
         }}
       />
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(16), paddingVertical: scale(12) }}>
+        <TouchableOpacity onPress={() => navigation.navigate('Discovery')}>
+          <Ionicons name='arrow-back' size={scale(24)} color={currentTheme.fontThirdColor} />
+        </TouchableOpacity>
+        <TextDefault style={{ marginLeft: scale(12), fontSize: scale(20), fontWeight: '700' }} textColor={currentTheme.fontThirdColor}>
+          {t('Profile')}
+        </TextDefault>
+      </View>
       <View style={styles(currentTheme).formContainer}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : null}

@@ -13,7 +13,8 @@ const styles = (props = null) =>
     heroContainer: {
       width: '100%',
       position: 'relative',
-      height: scale(300)
+      height: scale(300),
+      zIndex: 10
     },
     heroImageBg: {
       position: 'absolute',
@@ -70,11 +71,15 @@ const styles = (props = null) =>
       borderColor: '#FFFFFF',
       backgroundColor: '#FFFFFF'
     },
-    pillRow: {
+    pillRowWrap: {
       position: 'absolute',
       bottom: -scale(28),
+      zIndex: 20,
+      elevation: 20,
       left: scale(16),
-      right: scale(16),
+      right: scale(16)
+    },
+    pillRowContent: {
       flexDirection: 'row',
       gap: scale(8),
       paddingVertical: scale(4)
@@ -97,6 +102,7 @@ const styles = (props = null) =>
     whiteSection: {
       backgroundColor: '#FFFFFF',
       paddingHorizontal: scale(16),
+      zIndex: 1,
       paddingTop: scale(40),
       paddingBottom: scale(16),
       gap: scale(12)

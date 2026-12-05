@@ -22,6 +22,7 @@ import { LocationProvider } from './src/context/Location'
 import { OrdersProvider } from './src/context/Orders'
 import { UserProvider } from './src/context/User'
 import AppContainer from './src/routes'
+import AnimatedSplashScreen from './src/components/Splash/AnimatedSplashScreen'
 import ThemeContext from './src/ui/ThemeContext/ThemeContext'
 import ThemeReducer from './src/ui/ThemeReducer/ThemeReducer'
 import { exitAlert } from './src/utils/androidBackButton'
@@ -279,6 +280,7 @@ export default function App() {
   }
 
   return (
+    <AnimatedSplashScreen>
     <ErrorBoundary>
       <ApolloProvider client={client}>
         <ThemeContext.Provider
@@ -310,6 +312,7 @@ export default function App() {
         </ThemeContext.Provider>
       </ApolloProvider>
     </ErrorBoundary>
+    </AnimatedSplashScreen>
   )
 }
 

@@ -1,50 +1,43 @@
 import { useQuery, gql } from '@apollo/client'
-import { popularFoodItems } from '../../apollo/queries'
-import { fetchCategoryDetailsByStore } from '../../apollo/queries'
+import { restaurant as restaurantQuery } from '../../apollo/queries'
 
-// Convert the query strings to gql objects
-const POPULAR_FOOD_ITEMS = gql`
-  ${popularFoodItems}
-`
-const FETCH_CATEGORY_DETAILS = gql`
-  ${fetchCategoryDetailsByStore}
+const RESTAURANT = gql`
+  ${restaurantQuery}
 `
 
 export const useRestaurantQueries = (restaurantId) => {
-  // Query for popular food items
-  const {
-    data: popularItemsData,
-    loading: popularItemsLoading,
-    error: popularItemsError,
-    refetch: refetchPopularItems
-  } = useQuery(POPULAR_FOOD_ITEMS, {
-    variables: { restaurantId },
+  const { data, loading, error } = useQuery(RESTAURANT, {
+    variables: { id: restaurantId },
     skip: !restaurantId
   })
 
-  // Query for category details
-  const {
-    data: categoryData,
-    loading: categoryLoading,
-    error: categoryError,
-    refetch: refetchCategories
-  } = useQuery(FETCH_CATEGORY_DETAILS, {
-    variables: { storeId: restaurantId }
-  })
+  const categories = data?.restaurant?.categories || []
+
+  const mappedCategories = categories.map((c) => ({
+    _id: c._id,
+    id: c._id,
+    category_name: c.title,
+    title: c.title,
+    url: (c.foods && c.foods.length && c.foods[0].image) || data?.restaurant?.image,
+    foods: c.foods || []
+  }))
+
+  const allFoods = categories.flatMap((c) =>
+    (c.foods || []).map((f) => ({ ...f, category: c._id }))
+  )
+
   return {
-    // Popular Items Query
     popularItems: {
-      data: popularItemsData?.popularFoodItems,
-      loading: popularItemsLoading,
-      error: popularItemsError,
-      refetch: refetchPopularItems
+      data: allFoods.slice(0, 12),
+      loading,
+      error,
+      refetch: () => {}
     },
-    // Category Details Query
     categories: {
-      data: categoryData?.fetchCategoryDetailsByStoreIdForMobile,
-      loading: categoryLoading,
-      error: categoryError,
-      refetch: refetchCategories
+      data: mappedCategories,
+      loading,
+      error,
+      refetch: () => {}
     }
   }
-}
+}

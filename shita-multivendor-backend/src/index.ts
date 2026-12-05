@@ -31,7 +31,6 @@ const startServer = async () => {
 
     // Auto-seed demo data if database is empty or stale
     try {
-      const count = await Restaurant.countDocuments();
       const stale = await Restaurant.countDocuments({
         $or: [
           { shopType: null },
@@ -42,15 +41,15 @@ const startServer = async () => {
           { categories: { $exists: false } },
         ],
       });
-      if (count === 0 || stale > 0) {
-        console.log('Database empty or stale, seeding demo data...');
-        if (count > 0) {
-          await Food.deleteMany({});
-          await Restaurant.deleteMany({});
-        }
-        await seedDatabase();
-        console.log('Seed complete');
+      // Always ensure demo/static restaurants & menus exist (idempotent: only missing ones are created)
+      console.log('Ensuring demo/static restaurant data...');
+      if (stale > 0) {
+        console.log('Database stale, resetting restaurant data...');
+        await Food.deleteMany({});
+        await Restaurant.deleteMany({});
       }
+      await seedDatabase();
+      console.log('Seed complete');
     } catch (seedErr) {
       console.error('Seed error:', seedErr);
     }

@@ -167,7 +167,7 @@ function RightButton(props) {
   function cartIcon() {
     return (
       <View style={styles().rightContainer}>
-        <MaterialCommunityIcons name="cart-outline" size={28} color={currentTheme.iconColor} />
+        <Ionicons name="cart-outline" size={28} color={currentTheme.iconColor} />
         {
           cartCount > 0 && (
             <View

@@ -1,11 +1,12 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { View, TouchableOpacity, Linking, Platform, StatusBar, ActivityIndicator, Text, StyleSheet, Alert } from 'react-native'
+import { View, TouchableOpacity, Linking, Platform, StatusBar, ActivityIndicator, Text, StyleSheet, Alert, Image } from 'react-native'
 import { useLocation } from '../../ui/hooks'
 import { FlashMessage } from '../../ui/FlashMessage/FlashMessage'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import ThemeContext from '../../ui/ThemeContext/ThemeContext'
 import { theme } from '../../utils/themeColors'
 import styles from './styles'
+import { scale } from '../../utils/scaling'
 import TextDefault from '../../components/Text/TextDefault/TextDefault'
 import analytics from '../../utils/analytics'
 import { useTranslation } from 'react-i18next'
@@ -285,9 +286,7 @@ export default function CurrentLocation() {
 
         <View style={styles(currentTheme).subContainerImage}>
           {loading && <Spinner spinnerColor={currentTheme.spinnerColor} backColor={currentTheme.themeBackground} />}
-          <TextDefault textColor={currentTheme.fontMainColor} center bolder H2 style={styles(currentTheme).welcomeHeading}>
-            {t('welcomeScreen')}
-          </TextDefault>
+          <Image source={require('../../../assets/splash-custom.png')} style={{ width: scale(120), height: scale(120), resizeMode: 'contain', marginBottom: scale(8) }} />
           <TextDefault textColor={currentTheme.fontMainColor} bold center style={styles(currentTheme).descriptionEmpty}>
             {t('shitaUseYourLocationMessage')}
           </TextDefault>

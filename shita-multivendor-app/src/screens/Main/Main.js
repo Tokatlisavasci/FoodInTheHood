@@ -1,6 +1,7 @@
 /* eslint-disable react/display-name */
 import React, { useRef, useContext, useLayoutEffect, useState, useEffect, useCallback, useMemo } from 'react'
 import { View, SafeAreaView, TouchableOpacity, StatusBar, Platform, ScrollView, FlatList, Image, RefreshControl, ActivityIndicator, Animated } from 'react-native'
+import { VideoView, useVideoPlayer } from 'expo-video'
 import { AntDesign, SimpleLineIcons, MaterialCommunityIcons, Ionicons } from '@expo/vector-icons'
 import { useMutation, useQuery, gql } from '@apollo/client'
 import { useLocation } from '../../ui/hooks'
@@ -117,6 +118,11 @@ function Main(props) {
   const darkOpacity = scrollY.interpolate({ inputRange: [200, 340], outputRange: [1, 0], extrapolate: 'clamp' })
   const lightOpacity = scrollY.interpolate({ inputRange: [220, 340], outputRange: [0, 1], extrapolate: 'clamp' })
   const modalRef = useRef(null)
+  const promoPlayer = useVideoPlayer(require('../../../assets/splashvideo.mov'), (p) => {
+    p.loop = true
+    p.muted = true
+    p.play()
+  })
   const navigation = useNavigation()
   const themeContext = useContext(ThemeContext)
   const currentTheme = {
@@ -420,11 +426,12 @@ function Main(props) {
     const restaurantCuisines = useCuisinesData('restaurant', effectiveCuisines)
   const groceryCuisines = useCuisinesData('grocery', effectiveCuisines)
 
-  if (error) return <ErrorView refetchFunctions={[refetchRestaurants, refetchBanners]} />
+  // Do not block the whole screen on a single query error; render available sections instead
+  // if (error) return <ErrorView refetchFunctions={[refetchRestaurants, refetchBanners]} />
 
   return (
     <>
-      {!connect ? (
+      {false && !connect ? (
         <ErrorView refetchFunctions={[refetchRestaurants, refetchBanners]} />
       ) : (
                 <SafeAreaView edges={['bottom', 'left', 'right']} style={styles().flex}>
@@ -446,7 +453,7 @@ function Main(props) {
             <View style={styles().flex}>
               {/* DoorDash-style header: location left, profile/notifications/cart right */}
               <Animated.View style={{ opacity: darkOpacity }}>
-              <View style={[styles(currentTheme).ddHeader, { backgroundColor: '#1A1A2E' }]}>
+              <View style={[styles(currentTheme).ddHeader, { backgroundColor: '#160739' }]}>
                 <TouchableOpacity activeOpacity={0.7} onPress={() => modalRef?.current?.open()} style={styles(currentTheme).ddAddressRow}>
                   <TextDefault textColor='#FFFFFF' bolder H4 numberOfLines={1}>
                     {location?.deliveryAddress || '1 York Crt'}
@@ -454,7 +461,7 @@ function Main(props) {
                   <AntDesign name='down' size={scale(12)} color='#FFFFFF' style={{ marginLeft: scale(4) }} />
                 </TouchableOpacity>
                 <View style={styles(currentTheme).ddHeaderIcons}>
-                  <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={{ marginRight: scale(12) }}>
+                  <TouchableOpacity onPress={() => navigation.navigate('Account')} style={{ marginRight: scale(12) }}>
                     <AntDesign name='user' size={scale(22)} color='#FFFFFF' />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => {}} style={{ marginRight: scale(12), position: 'relative' }}>
@@ -462,7 +469,7 @@ function Main(props) {
                     <View style={{ position: 'absolute', top: -2, right: -2, width: scale(8), height: scale(8), borderRadius: scale(4), backgroundColor: '#FFFFFF' }} />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => navigation.navigate('Cart')} style={{ position: 'relative' }}>
-                    <AntDesign name='shoppingcart' size={scale(22)} color='#FFFFFF' />
+                    <MaterialCommunityIcons name='cart-outline' size={scale(22)} color='#FFFFFF' />
                     {cartCount > 0 && (
                       <View style={styles(currentTheme).ddCartBadge}>
                         <TextDefault textColor='#FFFFFF' bold style={{ fontSize: scale(10) }}>{cartCount}</TextDefault>
@@ -479,15 +486,11 @@ function Main(props) {
                       <ActivityIndicator size='large' color={currentTheme.spinnerColor} />
                     </View>
                   ) : loadingTimedOut ? (
-                    <View style={{ width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 20 }}>
-                      <TextDefault bold H4 style={{ textAlign: 'center', marginBottom: 10 }}>Could not load restaurants.</TextDefault>
-                      <TouchableOpacity style={{ backgroundColor: currentTheme.main, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 24 }} onPress={handleRefresh}>
-                        <TextDefault textColor='#FFFFFF' bold>Retry</TextDefault>
-                      </TouchableOpacity>
-                    </View>
+                    null
                   ) : (
-                    <Animated.ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: scale(120) }} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />} onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16}>
+                    <Animated.ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: scale(260) }} refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />} onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16}>
                       {/* Top category nav row: Grocery, Holidays, Hockey Hub, Convenience, Gifts */}
+                      <View style={{ backgroundColor: '#160739' }}>
                       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: scale(12), paddingVertical: scale(8), gap: scale(10) }}>
                         {topCategories.map((c) => (
                           <TouchableOpacity key={c.id} activeOpacity={0.7} style={{ alignItems: 'center', width: scale(72) }}>
@@ -500,31 +503,24 @@ function Main(props) {
                           </TouchableOpacity>
                         ))}
                       </ScrollView>
-                      {/* DashPass hero banner (dark) */}
-                      <View style={{ marginHorizontal: 0, marginVertical: scale(8), borderRadius: 0, overflow: 'hidden', backgroundColor: '#1A1A2E', padding: scale(16), alignItems: 'center' }}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: scale(6) }}>
-                          <View style={{ width: scale(22), height: scale(22), borderRadius: scale(4), backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center' }}>
-                            <TextDefault bold style={{ fontSize: scale(12), color: '#1E1B4B' }}>D</TextDefault>
-                          </View>
-                          <TextDefault bold style={{ fontSize: scale(16), color: '#FFFFFF', letterSpacing: 1 }}>DASHPASS</TextDefault>
-                        </View>
-                        <TextDefault bolder style={{ marginTop: scale(12), fontSize: scale(26), color: '#FFFFFF', textAlign: 'center' }}>UNWRAP A DAILY</TextDefault>
-                        <TextDefault bolder style={{ fontSize: scale(26), textAlign: 'center' }}>
-                          <TextDefault bolder style={{ fontSize: scale(26), color: '#C4B5FD' }}>SURPRISE DEC 1-6</TextDefault>
-                        </TextDefault>
-                        <TextDefault style={{ marginTop: scale(6), fontSize: scale(11), color: '#FFFFFF' }}>Terms apply.</TextDefault>
-                        <TextDefault bolder style={{ marginTop: scale(8), fontSize: scale(15), color: '#FFFFFF' }}>Six days of holiday magic</TextDefault>
-                        <TextDefault style={{ marginTop: scale(2), fontSize: scale(13), color: '#FFFFFF' }}>Celebrate the season with Dashpass</TextDefault>
-                        <TouchableOpacity style={{ marginTop: scale(12), backgroundColor: '#FFFFFF', borderRadius: 24, paddingHorizontal: scale(22), paddingVertical: scale(10) }}>
-                          <TextDefault bold style={{ color: '#1E1B4B' }}>Get DashPass</TextDefault>
-                        </TouchableOpacity>
+                      {/* Promo video */}
+                      <View style={{ marginHorizontal: 0, marginVertical: scale(8), borderRadius: 0, overflow: 'hidden', backgroundColor: '#000000' }}>
+                        <VideoView
+                          player={promoPlayer}
+                          style={{ width: '100%', height: scale(220) }}
+                          contentFit='cover'
+                          nativeControls={false}
+                          allowsFullscreen={false}
+                          allowsPictureInPicture={false}
+                        />
+                      </View>
                       </View>
                       {/* White rounded content container */}
                       <View style={{ backgroundColor: '#FFFFFF', borderTopLeftRadius: scale(24), borderTopRightRadius: scale(24), marginTop: scale(12), paddingTop: scale(18), paddingBottom: scale(20) }}>
                       {/* Greeting */}
                       <View style={{ paddingHorizontal: scale(16) }}>
                         <TextDefault bolder style={{ fontSize: scale(22), color: '#191919' }}>
-                          {'Hey there, ' + (profile?.name || 'Muzaffer')}
+                          {'Merhaba, ' + (profile?.name || '')}
                         </TextDefault>
                       </View>
                       {/* Category chips row 1 */}
@@ -555,99 +551,25 @@ function Main(props) {
                           </TouchableOpacity>
                         ))}
                       </ScrollView>
-                      {/* Fastest near you section */}
+                      {/* Yakınındaki En Hızlılar section */}
                       <View style={{ paddingHorizontal: scale(16), marginTop: scale(12), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <TextDefault bolder H4 style={{ color: '#191919' }}>Fastest near you</TextDefault>
+                        <TextDefault bolder H4 style={{ color: '#191919' }}>Yakınındaki En Hızlılar</TextDefault>
                         <View style={{ width: scale(32), height: scale(32), borderRadius: scale(16), backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' }}>
                           <AntDesign name='right' size={scale(14)} color='#191919' />
                         </View>
                       </View>
-                      <View style={{ marginHorizontal: scale(16), marginTop: scale(8), backgroundColor: '#FFFFFF', borderRadius: scale(12), padding: scale(12), borderWidth: 1, borderColor: '#FECACA' }}>
-                        <TextDefault bold style={{ fontSize: scale(13), color: '#EB1700' }}>
-                          {profile?.name || 'Muzaffer'}, enjoy CA$0 delivery fee on your first order
-                        </TextDefault>
-                      </View>
                       <Banner banners={banners?.banners} />
                       <View style={{ gap: 16 }}>
-                        <View>{isLoggedIn && recentOrderRestaurantsVar && recentOrderRestaurantsVar.length > 0 && <>{orderLoading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard orders={sortRestaurantsByOpenStatus(recentOrderRestaurantsVar || [])} loading={orderLoading} error={orderError} title={'Order it again'} queryType='orderAgain' />}</>}</View>
+                        <View>{isLoggedIn && recentOrderRestaurantsVar && recentOrderRestaurantsVar.length > 0 && <>{orderLoading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard orders={sortRestaurantsByOpenStatus(recentOrderRestaurantsVar || [])} loading={orderLoading} error={orderError} title={'Tekrar Sipariş'} queryType='orderAgain' />}</>}</View>
 
-                        <View>{orderLoading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard orders={sortRestaurantsByOpenStatus(mostOrderedRestaurantsVar || [])} loading={orderLoading} error={orderError} title={t('Popular right now')} queryType='topPicks' icon='trending' />}</View>
-                        <View style={{ padding: 15, gap: scale(8) }}>
-                          <TextDefault bolder H4 isRTL>
-                            {t('I feel like eating...')}
-                          </TextDefault>
-                          <FlatList
-                            data={restaurantCuisines ?? []}
-                            renderItem={({ item }) => {
-                              return (
-                                <CollectionCard
-                                  onPress={() => {
-                                    navigation.navigate('Menu', {
-                                      collection: item.name,
-                                      selectedType: 'grocery',
-                                      queryType: 'grocery',
-                                      shopType: 'grocery'
-                                    })
-                                  }}
-                                  image={item?.image ? item?.image : IMAGE_LINK}
-                                  name={item.name}
-                                />
-                              )
-                            }}
-                            keyExtractor={(item, index) => item?._id || `${item?.name}-restaurant-${index}`}
-                            contentContainerStyle={{
-                              flexGrow: 1,
-                              gap: 8,
-                              paddingBottom: 5
-                            }}
-                            showsVerticalScrollIndicator={false}
-                            showsHorizontalScrollIndicator={false}
-                            horizontal={true}
-                            inverted={currentTheme?.isRTL ? true : false}
-                            maintainVisibleContentPosition={{
-                              minIndexForVisible: 0
-                            }}
-                          />
-                        </View>
-                        <View>{loading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard shopType='restaurant' orders={sortRestaurantsByOpenStatus(data?.nearByRestaurantsPreview?.restaurants || restaurantorders || [])} loading={loading} error={error} title={t('Restaurants near you')} queryType='restaurant' icon='restaurant' />}</View>
-                        <View style={{ padding: 15, gap: scale(8) }}>
-                          <TextDefault bolder H4 isRTL>
-                            {t('Fresh finds await...')}
-                          </TextDefault>
-                          <FlatList
-                            data={groceryCuisines ?? []}
-                            renderItem={({ item }) => {
-                              return (
-                                <CollectionCard
-                                  onPress={() => {
-                                                                        navigation.navigate('Menu', {
-                                      collection: item.name,
-                                      selectedType: 'restaurant',
-                                      queryType: 'restaurant',
-                                      shopType: 'restaurant'
-                                    })
-                                  }}
-                                  image={item?.image}
-                                  name={item.name}
-                                />
-                              )
-                            }}
-                            keyExtractor={(item, index) => item?._id || `${item?.name}-grocery-${index}`}
-                            contentContainerStyle={{
-                              flexGrow: 1,
-                              gap: 8,
-                              paddingBottom: 5
-                            }}
-                            showsVerticalScrollIndicator={false}
-                            showsHorizontalScrollIndicator={false}
-                            horizontal={true}
-                            inverted={currentTheme?.isRTL ? true : false}
-                          />
-                        </View>
-                        <View>{loading ? <MainLoadingUI /> : <MainRestaurantCard shopType='grocery' orders={sortRestaurantsByOpenStatus(nearByGroceryStores || [])} loading={nearByGroceryStoresLoading} error={nearByGroceryStoresError} title={t('Grocery List')} queryType='grocery' icon='grocery' selectedType='grocery' />}</View>
+                        <View>{orderLoading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard orders={sortRestaurantsByOpenStatus(mostOrderedRestaurantsVar || [])} loading={orderLoading} error={orderError} title={'Şu An Popüler'} queryType='topPicks' icon='trending' />}</View>
+                        <View>{loading || isRefreshing ? <MainLoadingUI /> : <MainRestaurantCard shopType='restaurant' orders={sortRestaurantsByOpenStatus(data?.nearByRestaurantsPreview?.restaurants || restaurantorders || [])} loading={loading} error={error} title={'Yakınındaki Restoranlar'} queryType='restaurant' icon='restaurant' />}</View>
+                        <View>{loading ? <MainLoadingUI /> : <MainRestaurantCard shopType='grocery' orders={sortRestaurantsByOpenStatus(nearByGroceryStores || [])} loading={nearByGroceryStoresLoading} error={nearByGroceryStoresError} title={'Market Listesi'} queryType='grocery' icon='grocery' selectedType='grocery' />}</View>
 
-                        <View>{orderLoading ? <MainLoadingUI /> : <MainRestaurantCard shopType='grocery' orders={sortRestaurantsByOpenStatus(mostOrderedGroceryStores || [])} loading={mostOrderedGroceryLoading} error={mostOrderedGroceryError} title={t('Top grocery picks')} queryType='topPicks' icon='store' selectedType='grocery' />}</View>
+                        <View>{orderLoading ? <MainLoadingUI /> : <MainRestaurantCard shopType='grocery' orders={sortRestaurantsByOpenStatus(mostOrderedGroceryStores || [])} loading={mostOrderedGroceryLoading} error={mostOrderedGroceryError} title={'En İyi Market Seçenekleri'} queryType='topPicks' icon='store' selectedType='grocery' />}</View>
                       </View>
+                      <View>{loading ? <MainLoadingUI /> : <MainRestaurantCard shopType='restaurant' orders={sortRestaurantsByOpenStatus((data?.nearByRestaurantsPreview?.restaurants || []).slice().reverse())} loading={loading} error={error} title={'Senin İçin Önerilenler'} queryType='restaurant' icon='restaurant' />}</View>
+                      <View>{loading ? <MainLoadingUI /> : <MainRestaurantCard shopType='grocery' orders={sortRestaurantsByOpenStatus(nearByGroceryStores || [])} loading={nearByGroceryStoresLoading} error={nearByGroceryStoresError} title={'Beğenebileceğin Mağazalar'} queryType='grocery' icon='store' selectedType='grocery' />}</View>
                       <View style={styles(currentTheme, hasActiveOrders).topBrandsMargin}>{orderLoading ? <TopBrandsLoadingUI /> : <TopBrands />}</View>
                       </View>
                     </Animated.ScrollView>
@@ -672,7 +594,7 @@ function Main(props) {
                   <View style={styles(currentTheme).cartBadge}>
                     <TextDefault textColor='#FFFFFF' bold H5>{cartCount}</TextDefault>
                   </View>
-                  <TextDefault textColor='#FFFFFF' bold style={{ marginLeft: scale(8) }}>View Cart</TextDefault>
+                  <TextDefault textColor='#FFFFFF' bold style={{ marginLeft: scale(8) }}>Sepeti Gör</TextDefault>
                 </View>
                 <TextDefault textColor='#FFFFFF' bold>${cartTotal.toFixed(2)}</TextDefault>
               </TouchableOpacity>

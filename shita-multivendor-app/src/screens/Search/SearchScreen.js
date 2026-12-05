@@ -356,6 +356,14 @@ const SearchScreen = () => {
           />
         }
       >
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(16), paddingVertical: scale(8) }}>
+          <TouchableOpacity onPress={() => navigation.navigate('Discovery')}>
+            <Ionicons name='arrow-back' size={scale(24)} color={currentTheme.fontMainColor} />
+          </TouchableOpacity>
+          <TextDefault style={{ marginLeft: scale(12), fontSize: scale(20), fontWeight: '700' }} textColor={currentTheme.fontMainColor}>
+            {t('searchTitle')}
+          </TextDefault>
+        </View>
         <View style={styles().searchbar}>
           <Search setSearch={setSearch} search={search} newheaderColor={newheaderColor} placeHolder={t('searchRestaurant')} />
         </View>

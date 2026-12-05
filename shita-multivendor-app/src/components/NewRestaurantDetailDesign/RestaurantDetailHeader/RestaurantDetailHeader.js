@@ -125,45 +125,47 @@ function RestaurantDetailHeader({
         </LinearGradient>
 
         {/* Overlapping pill buttons */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles(currentTheme).pillRow}
-        >
-          <TouchableOpacity
-            style={styles(currentTheme).pillBtn}
-            activeOpacity={0.8}
-            onPress={handleNavigateToReviews}
+        <View style={styles(currentTheme).pillRowWrap}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles(currentTheme).pillRowContent}
           >
-            <FontAwesome5 name='star' size={scale(12)} color='#FFFFFF' />
-            <TextDefault textColor='#FFFFFF' bold small>
-              {restaurant?.reviewData?.ratings ?? '4.7'} ★ ({restaurant?.reviewData?.total ?? '1k+'})
-            </TextDefault>
-            <TextDefault textColor='#FFFFFF' small style={{ opacity: 0.8 }}>
-              See reviews
-            </TextDefault>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={styles(currentTheme).pillBtn}
+              activeOpacity={0.8}
+              onPress={handleNavigateToReviews}
+            >
+              <FontAwesome5 name='star' size={scale(12)} color='#FFFFFF' />
+              <TextDefault textColor='#FFFFFF' bold small>
+                {restaurant?.reviewData?.ratings ?? '4.7'} ★ ({restaurant?.reviewData?.total ?? '1k+'})
+              </TextDefault>
+              <TextDefault textColor='#FFFFFF' small style={{ opacity: 0.8 }}>
+                See reviews
+              </TextDefault>
+            </TouchableOpacity>
 
-          <TouchableOpacity style={styles(currentTheme).pillBtn} activeOpacity={0.8}>
-            <MaterialCommunityIcons name='sparkles' size={scale(14)} color='#FFFFFF' />
-            <TextDefault textColor='#FFFFFF' bold small>
-              Customer favorite
-            </TextDefault>
-            <TextDefault textColor='#FFFFFF' small style={{ opacity: 0.8 }}>
-              #2 in your area
-            </TextDefault>
-          </TouchableOpacity>
+            <TouchableOpacity style={styles(currentTheme).pillBtn} activeOpacity={0.8}>
+              <MaterialCommunityIcons name='sparkles' size={scale(14)} color='#FFFFFF' />
+              <TextDefault textColor='#FFFFFF' bold small>
+                Customer favorite
+              </TextDefault>
+              <TextDefault textColor='#FFFFFF' small style={{ opacity: 0.8 }}>
+                #2 in your area
+              </TextDefault>
+            </TouchableOpacity>
 
-          <TouchableOpacity style={styles(currentTheme).pillBtn} activeOpacity={0.8}>
-            <Image
-              source={{ uri: restaurant?.image }}
-              style={styles(currentTheme).pillThumb}
-            />
-            <TextDefault textColor='#FFFFFF' small>
-              See all
-            </TextDefault>
-          </TouchableOpacity>
-        </ScrollView>
+            <TouchableOpacity style={styles(currentTheme).pillBtn} activeOpacity={0.8}>
+              <Image
+                source={{ uri: restaurant?.image }}
+                style={styles(currentTheme).pillThumb}
+              />
+              <TextDefault textColor='#FFFFFF' small>
+                See all
+              </TextDefault>
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
       </View>
 
       {/* Middle white section */}

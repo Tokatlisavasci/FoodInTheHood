@@ -31,7 +31,7 @@ function MainRestaurantCard(props) {
   }
 
   if (props?.loading) return <MainLoadingUI />
-  if (props?.error) return <Text>Error: {props?.error?.message}</Text>
+  if (props?.error) return null
   if (props?.orders?.length <= 0) return <></>
   return (
     <View style={styles().orderAgainSec}>
@@ -55,23 +55,6 @@ function MainRestaurantCard(props) {
               />
             )}
           </View>
-          <Ripple
-            style={styles(currentTheme).seeAllBtn}
-            activeOpacity={0.8}
-            onPress={() => {
-              navigation.navigate('Menu', {
-                selectedType: props?.selectedType ?? 'restaurant',
-                queryType: props?.queryType ?? 'restaurant',
-                shopType: props?.shopType ?? 'restaurant',
-              })
-            }}
-            rippleColor={'#F5F5F5'}
-            rippleDuration={300}
-          >
-            <TextDefault H5 bolder textColor={currentTheme.main}>
-              {t('SeeAll')}
-            </TextDefault>
-          </Ripple>
         </View>
         <FlatList
           style={styles().offerScroll}
